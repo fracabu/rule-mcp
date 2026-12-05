@@ -1,4 +1,4 @@
-# 256: Every commit, merge and rewrite syncs the tokensave graph, and a hook never costs a commit
+# 256: Every tree move syncs the tokensave graph, and a hook never costs a commit
 
 - **Date**: 2026-12-05
 - **Status**: accepted
@@ -11,7 +11,7 @@ The code graph answers every graph-shaped call, and it drifts the moment HEAD mo
 
 ## Decision
 
-Three hooks move with the tree: post-commit, post-merge and post-rewrite. Each carries one `tokensave_sync()` function whose three guard lines - the .tokensave directory, the binary on PATH, the sync itself - are shared verbatim with the generated body in core/tokensave/_hook.js, and a test reads both to keep them from drifting. The function runs before the changelog chain, so a chore commit - the one that ends the chain - syncs too, and a missing graph or binary returns from the function instead of exiting, so the hosting hook still does its own work. installGitGovernance writes the same three hooks into every project rule-mcp prepares, keeping a displaced hook beside ours as <name>.rule-mcp-backup and chaining it, and preserving any file that already carries the marker: this repository ships its own and must not be rewritten. The in-process sync keeps a wall clock and raises it to five minutes, because a first build is not incremental. RULE_MCP_HOOK_NO_SIDE_EFFECTS=1 switches all of it off so a test that commits spawns nothing.
+Three hooks move with the tree: post-commit, post-merge and post-rewrite. Each carries one `tokensave_sync()` function whose three guard lines - the .tokensave directory, the binary on PATH, the sync itself - are shared verbatim with the generated body in core/tokensave/_hook.js, and a test reads both to keep them from drifting. The function runs before the changelog chain, so a chore commit - the one that ends the chain - syncs too, and a missing graph or binary returns from the function instead of exiting, so the hosting hook still does its own work. installGitGovernance writes the same three hooks into every project rule-mcp prepares, keeping a displaced hook beside ours under the .rule-mcp-backup suffix and chaining it, and preserving any file that already carries the marker: this repository ships its own and must not be rewritten. The in-process sync keeps a wall clock and raises it to five minutes, because a first build is not incremental. RULE_MCP_HOOK_NO_SIDE_EFFECTS=1 switches all of it off so a test that commits spawns nothing.
 
 ## Consequences
 
