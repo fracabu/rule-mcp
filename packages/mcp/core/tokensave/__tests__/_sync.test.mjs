@@ -9,7 +9,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { syncIndex } from "../_sync.js";
+import { DEFAULT_SYNC_TIMEOUT_MS, syncIndex } from "../_sync.js";
 
 const available = () => ({ available: true });
 const absent = () => ({ available: false });
@@ -64,4 +64,13 @@ test("the env switch disables the call entirely", () => {
   } finally {
     process.env.RULE_MCP_NO_TOKENSAVE = previous;
   }
+});
+
+test("the automatic sync is capped at five minutes", () => {
+  const calls = [];
+
+  syncIndex("/tmp/x", { probe: available, exec: (file, args, options) => calls.push(options) });
+
+  assert.equal(DEFAULT_SYNC_TIMEOUT_MS, 300_000, "a first sync builds the whole graph, and 120s cut it mid-write");
+  assert.equal(calls[0].timeout, 300_000, "the cap reaches the child process");
 });

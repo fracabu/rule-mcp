@@ -9,6 +9,10 @@
  *   incomplete  -> integrate
  *   correct     -> preserve
  *
+ * The commit gates come with the tokensave sync hooks, because the same
+ * installer knows the hooks directory and the graph is only useful when it
+ * describes the commit that just landed.
+ *
  * The mechanism is detected, never replaced: a project already running Husky
  * keeps Husky, one with a tracked `.githooks/` or a configured `core.hooksPath`
  * keeps that directory, and one with neither and a `package.json` gets Husky
@@ -25,8 +29,9 @@ import { join } from "node:path";
 import { detectGovernance, readManifest } from "./_detect.js";
 import { DEFAULT_COMMAND, writeHook } from "./_hook.js";
 import { installHusky, prepareScriptState } from "./_husky.js";
+import { SYNC_EVENTS, writeSyncHook } from "../tokensave/_hook.js";
 
-/** The hooks this installer owns. */
+/** The gates this installer owns. */
 const HOOK_NAMES = ["commit-msg", "pre-push"];
 
 /**
@@ -79,6 +84,13 @@ export function installGitGovernance(projectDir, options = {}) {
 
   for (const name of HOOK_NAMES) {
     hooks[name] = writeHook(hooksDir, name, { command });
+  }
+
+  // The graph follows the tree, not the other way round: a commit, a merge and
+  // a rewrite each move HEAD under an index every graph call reads, and a hook
+  // that is not installed is a stale index nobody notices.
+  for (const name of SYNC_EVENTS) {
+    hooks[name] = writeSyncHook(hooksDir, name);
   }
 
   return { ...detected, mechanism, hooksDir, hooks, prepare: prepareScriptState(projectDir), actions };

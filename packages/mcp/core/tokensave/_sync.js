@@ -18,8 +18,15 @@ import { execFileSync } from "node:child_process";
 import { reasonOf } from "./_client.js";
 import { probeFilesystem } from "./_probe.js";
 
-/** Default wall clock for one incremental sync. */
-export const DEFAULT_SYNC_TIMEOUT_MS = 120_000;
+/**
+ * Default wall clock for one incremental sync.
+ *
+ * Five minutes: the first sync of a large tree builds the whole graph, and a
+ * timer that fires mid-write leaves an index that is neither complete nor
+ * usable. Every sync after that one is incremental, so the cap only ever costs
+ * a run that was going to hang.
+ */
+export const DEFAULT_SYNC_TIMEOUT_MS = 300_000;
 
 /**
  * Sync the graph after a write, when there is a graph to sync.
