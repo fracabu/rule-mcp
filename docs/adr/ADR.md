@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                     | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [256](256-every-commit-merge-and-rewrite-syncs-the-tokensave-graph-and-a-hook-never-costs-.md)                          | Every commit, merge and rewrite syncs the tokensave graph, and a hook never costs a commit                | 2026-12-05 | accepted   | tokensave, git-hooks, dependencies, ci                                              |
 | [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven by running its steps locally, and a tag stays the only runner-level proof      | 2026-12-05 | accepted   | ci, release, dependencies, verification                                             |
 | [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | A cooldown exclusion names a release the tree resolves, and its publish date is the expiry                | 2026-12-05 | accepted   | dependencies, security, ci, policy                                                  |
 | [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage gate names its files and remediation is a pin, not a lower floor                             | 2026-12-01 | accepted   | ci, coverage, dependencies, release                                                 |
@@ -271,6 +272,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [256](256-every-commit-merge-and-rewrite-syncs-the-tokensave-graph-and-a-hook-never-costs-.md)                          | Three hooks move with the tree: post-commit, post-merge and post-rewrite.                                                                                                                                                       | Positive: the index describes the commit that just landed, so every graph answer is about code that exists, and the fix costs one incremental command per tree move.                                                            |
 | [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven in two layers, and neither publishes anything: the build and verify steps are executed locally on the real tree (audit gate, pnpm build, sha256sum, cdxgen SBOM, checksum verification,...           | Positive: the risky parts of the path (extraction layout, checksum, a from-scratch install of the packed workspace, the action contract) are covered before a tag exists, and no release is published to prove a workflow.      |
 | [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | An entry in minimumReleaseAgeExclude is legitimate only while the lockfile resolves exactly that version, and each such line carries the publish date and the age in a trailing comment.                                        | Positive: the file describes the present, so a reviewer can tell a deliberate exception from sediment, and the audit gate reads a tree whose exceptions are all live. pnpm install reports the lockfile passing supply-chain... |
 | [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage step reports twice: text-summary and text, so a red gate names the files it counted.                                                                                                                               | Positive: a red gate is now actionable from its own log, main is green on all 13 jobs, pages publishes from the commit that turned it green, and the audit gate reads a resolved tree with no advisory.                         |
@@ -922,6 +924,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### ci
 
+- [256](256-every-commit-merge-and-rewrite-syncs-the-tokensave-graph-and-a-hook-never-costs-.md) Every commit, merge and rewrite syncs the tokensave graph, and a hook never costs a commit
 - [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
 - [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
 - [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
@@ -1162,6 +1165,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
+### tokensave
+
+- [256](256-every-commit-merge-and-rewrite-syncs-the-tokensave-graph-and-a-hook-never-costs-.md) Every commit, merge and rewrite syncs the tokensave graph, and a hook never costs a commit
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
+- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
+- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
+
 ### auto-log
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1179,15 +1192,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 - [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
 - [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
-
-### tokensave
-
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
-- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
-- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
 ### tool
 
@@ -1324,6 +1328,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
 - [005](005-backend-framework-skills.md) Backend Framework Skills
 
+### dependencies
+
+- [256](256-every-commit-merge-and-rewrite-syncs-the-tokensave-graph-and-a-hook-never-costs-.md) Every commit, merge and rewrite syncs the tokensave graph, and a hook never costs a commit
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+
 ### documentation
 
 - [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
@@ -1370,12 +1381,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 - [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
 - [009](009-database-skills.md) Database Skills
-
-### dependencies
-
-- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
 
 ### determinism
 
