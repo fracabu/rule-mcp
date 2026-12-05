@@ -33,6 +33,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
 - **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
 - **release**: let the version script read a server.json without packages (`44db226`)
