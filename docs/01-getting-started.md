@@ -55,7 +55,7 @@ cd ~/my-project
 rule-mcp init
 ```
 
-`rule-mcp init` creates the recorder directory, installs the `commit-msg` and `pre-push` git hooks, refreshes the rules block, and reports the dependency pins. It also indexes the project with TokenSave. Use `--no-tokensave` to skip the index.
+`rule-mcp init` creates the recorder directory, installs the `commit-msg` and `pre-push` git hooks, refreshes the rules block, and reports the dependency pins. It also installs the three TokenSave sync hooks (`post-commit`, `post-merge`, `post-rewrite`) and indexes the project with TokenSave. Use `--no-tokensave` to skip the index.
 
 ## The main flows
 

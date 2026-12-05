@@ -54,7 +54,7 @@ There are two kinds of page, and each kind has one owner.
 - **Generated pages** are chapters 13 to 23. `pnpm census` writes the full file from the code. Edit the generator in `scripts/reports/census/`, not the page.
 - **Written pages** are `README.md`, `docs/README.md`, and chapters 1 to 12.
 
-The pre-commit hook runs the census and stages the result. CI runs `pnpm census:check`. The post-commit hook keeps the changelog current, see [Release](./08-release.md).
+The pre-commit hook runs the census and stages the result. CI runs `pnpm census:check`. The post-commit hook syncs the TokenSave index and keeps the changelog current, see [Release](./08-release.md).
 
 Follow these rules in each page:
 

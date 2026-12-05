@@ -53,6 +53,8 @@ After the first tag, CI fails if `CHANGELOG.md` is not current. Each entry holds
 
 The `post-commit` hook adds the entry in a second commit, `chore(changelog): refresh`. It starts after each commit that is not a `chore`. It does nothing during a rebase, a merge, a cherry-pick, or a revert. After a rebase, run `pnpm changelog` and commit the result as a `chore`.
 
+The same hook syncs the TokenSave index first, on every commit including a `chore`, because the second commit of the chain moves the tree again. `post-merge` and `post-rewrite` sync as well. The sync is one incremental command, about 300 ms here, and it never blocks a commit.
+
 `pnpm hooks:install` installs the hook. If you set a global `core.hooksPath`, git ignores `.git/hooks`. Then that global directory needs a `post-commit` file that calls the hook of the repository.
 
 ## What CI does

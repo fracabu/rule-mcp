@@ -94,6 +94,8 @@ A project with Claude also gets three items at the project root. The rules block
 
 Each project also gets the git side of ADR numbering. `.githooks/post-merge` and `post-rewrite` run `rule-mcp handoff land --quiet --commit`. The `rule-mcp-index` merge driver builds `ADR.md` and `HANDOFF.md` again. A directory with no git repository skips this part.
 
+`rule-mcp init` also installs `post-commit`, `post-merge` and `post-rewrite` hooks that run `tokensave sync`, so the code graph answers from the commit that just landed. A repository without `.tokensave/` or without the binary is left alone, and a failing sync never fails the commit.
+
 ## Docker
 
 The `Dockerfile` builds an image that serves HTTP and SSE on port `37999`. Compose publishes the port on the loopback address only:
