@@ -45,6 +45,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the cooldown exclusion policy and the release proof method (`e2b8904`)
 - **adr**: record how the coverage gate names its files and how a pin answers an advisory (`6915aca`)
 - **plans**: tick WS0-T4 now that pages publishes from green main (`df62ff7`)
 - **handoff**: keep the ADR placeholders inside code spans (`19a750a`)
