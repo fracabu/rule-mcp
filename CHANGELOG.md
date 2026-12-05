@@ -47,6 +47,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **project**: document the tokensave sync hooks (`1890818`)
 - **adr**: record the tokensave sync hook contract (`945cf93`)
 - **plans**: register the dependency sweep closeout and tick what landed (`0ce9e76`)
 - **adr**: record the cooldown exclusion policy and the release proof method (`e2b8904`)
