@@ -8,6 +8,8 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                     | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven by running its steps locally, and a tag stays the only runner-level proof      | 2026-12-05 | accepted   | ci, release, dependencies, verification                                             |
+| [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | A cooldown exclusion names a release the tree resolves, and its publish date is the expiry                | 2026-12-05 | accepted   | dependencies, security, ci, policy                                                  |
 | [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage gate names its files and remediation is a pin, not a lower floor                             | 2026-12-01 | accepted   | ci, coverage, dependencies, release                                                 |
 | [252](252-close-out-plan-prompt-corpus-engineering.md)                                                                  | Close out plan _prompt-corpus-engineering                                                                 | 2026-11-25 | accepted   | docs, closeout, plan                                                                |
 | [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md)                                                    | Signal a dev server only against a record it can prove                                                    | 2026-11-24 | accepted   | cli, devserver, process                                                             |
@@ -269,6 +271,8 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven in two layers, and neither publishes anything: the build and verify steps are executed locally on the real tree (audit gate, pnpm build, sha256sum, cdxgen SBOM, checksum verification,...           | Positive: the risky parts of the path (extraction layout, checksum, a from-scratch install of the packed workspace, the action contract) are covered before a tag exists, and no release is published to prove a workflow.      |
+| [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | An entry in minimumReleaseAgeExclude is legitimate only while the lockfile resolves exactly that version, and each such line carries the publish date and the age in a trailing comment.                                        | Positive: the file describes the present, so a reviewer can tell a deliberate exception from sediment, and the audit gate reads a tree whose exceptions are all live. pnpm install reports the lockfile passing supply-chain... |
 | [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md)                              | The coverage step reports twice: text-summary and text, so a red gate names the files it counted.                                                                                                                               | Positive: a red gate is now actionable from its own log, main is green on all 13 jobs, pages publishes from the commit that turned it green, and the audit gate reads a resolved tree with no advisory.                         |
 | [252](252-close-out-plan-prompt-corpus-engineering.md)                                                                  | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_prompt-corpus-engineering.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                      |
 | [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md)                                                    | A start records what it launched in the runtime state directory: the port, the pid, the command line, the working directory and the start time.                                                                                 | Positive: every stop is auditable, and a stale record refuses instead of killing a stranger.                                                                                                                                    |
@@ -794,6 +798,30 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
+### release
+
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
+- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
+- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
+- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
+- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
+- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
+- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
+- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
+- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
+- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
+- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
+
 ### routing
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -817,29 +845,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### release
-
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
-- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
-- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
-- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
-- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
-- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
-- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
-- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
-- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
-- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
-- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
-- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
 
 ### cli
 
@@ -914,6 +919,21 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+
+### ci
+
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
+- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
+- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
+- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
+- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
 ### decision-models
 
@@ -1017,18 +1037,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
-### ci
+### security
 
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
 - [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
-- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
-- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
-- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
-- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
-- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### personas
 
@@ -1042,19 +1063,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
-
-### security
-
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### toolchain
 
@@ -1363,6 +1371,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
 - [009](009-database-skills.md) Database Skills
 
+### dependencies
+
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+
 ### determinism
 
 - [086](086-rename-the-compression-subsystem-and-apply-it-to-every-model-facing-surface.md) Rename the compression subsystem and apply it to every model-facing surface
@@ -1410,6 +1424,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [206](206-the-uninstall-drops-the-pnpm-global-link-and-the-launcher-deploys-one-project.md) The uninstall drops the pnpm global link, and the launcher deploys one project
 - [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
 - [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+
+### policy
+
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
+- [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 
 ### quality
 
