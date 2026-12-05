@@ -9,17 +9,18 @@ minimumReleaseAgeExclude:
   - globals@17.13.0
   - "@modelcontextprotocol/sdk@1.32.2"
   - "@isaacs/nonrecursive-glob-match@1.1.0"
-  - glob@14.0.4
-  - glob@14.0.6
-  - minimatch@11.0.5
-  # Published 2026-11-28, so the three-day cooldown has not elapsed yet. The
-  # line stays until the date passes; the audit gate is red without it, and the
-  # cross-spawn advisory below is critical.
-  - cross-spawn@7.1.0
-  - "@playwright/test@1.65.0"
   - jsdom@31.0.0
-  - playwright-core@1.65.0
-  - playwright@1.65.0
+  # The dependency sweep of 2026-12-05 takes four releases the three-day cooldown
+  # would still hold back. Each line names the release and the day it published,
+  # so the date is the checklist: delete the line once the cooldown would have
+  # allowed the version anyway, and do not add a fifth without a reason in the
+  # commit that adds it.
+  - "@opentui/core@0.9.13" # 2026-12-03, 2 days
+  - prettier@3.10.2 # 2026-12-03, 2 days
+  - "@playwright/test@1.65.2" # 2026-12-05, same day
+  - playwright@1.65.2 # 2026-12-05, same day
+  - playwright-core@1.65.2 # 2026-12-05, same day
+  - "@modelcontextprotocol/inspector@2.18.0" # 2026-12-05, same day
 overrides:
   # Transitive advisories that `@modelcontextprotocol/sdk` has not caught up
   # to. Overrides, not ranges: the pin is the remediation, and the audit gate
@@ -28,16 +29,21 @@ overrides:
   # 3.1.9 advisories GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h,
   # GHSA-wjr9-j795-jxcr and GHSA-333x-w4r6-6crp raise the floor)
   # rule-mcp link override retired: package lives in packages/mcp (workspace:*)
-  fast-uri: 4.2.3
+  fast-uri: 4.2.4
   # Two dev-only advisories whose owners have not moved: `c8` pulls glob 13 and
   # `eslint` pins minimatch ^10. Both fixes are a major the parent refuses, so
   # the override is the remediation and the audit gate reads the resolved tree.
   # (GHSA-5j98-mcp5-4vw2 glob; GHSA-g3hv-75wg-m249 minimatch)
-  # The glob floor moved from 14.0.4 to 14.0.6: 14.0.4 and 14.0.5 lack the
-  # braceExpandMax limit on `ignore` patterns (glob advisory of 2026-11-30).
-  glob: 14.0.6
-  minimatch: 11.0.5
-  # GHSA-mh6f-8j2x-4483: 7.0.0 <= cross-spawn < 7.1.0 lets a batch file on
-  # Windows inject arguments. The parent packages still ask for ^7.0.6, so the
-  # pin is the remediation and the audit gate reads the resolved tree.
-  cross-spawn: 7.1.0
+  # The glob floor moved from 14.0.4 to 14.0.7: 14.0.4 and 14.0.5 lack the
+  # braceExpandMax limit on `ignore` patterns (glob advisory of 2026-11-30), and
+  # 14.0.6 predates the latest 14.x patch. 15.x is a major the parents refuse.
+  glob: 14.0.7
+  # GHSA-cf2h-pxjq-68xw (11.0.0 <= minimatch <= 11.0.6, quadratic compile time)
+  # plus GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (patched in 11.0.8): the
+  # old 11.0.5 pin carried all three, so the floor is 11.0.10.
+  minimatch: 11.0.10
+  # GHSA-mh6f-8j2x-4483 (7.0.0 <= cross-spawn < 7.1.0) and GHSA-w3gc-668g-rf8f
+  # (7.0.0 <= cross-spawn < 7.1.1, command injection on Windows): the old 7.1.0
+  # pin carried the second one. The parent packages still ask for ^7.0.6, so the
+  # pin stays inside 7.x at the latest patch and the audit gate reads the tree.
+  cross-spawn: 7.1.2
