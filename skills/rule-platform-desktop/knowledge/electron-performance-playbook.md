@@ -20,7 +20,7 @@ const user = await qt.loadUser(id);
 const prefs = await qt.loadPreferences();
 const recent = await qt.loadRecent();
 
-// Total: 3 × (latency + serialization) minimum
+// Total: 3 x (latency + serialization) minimum
 ```
 
 ### The fix

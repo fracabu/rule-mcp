@@ -40,7 +40,7 @@ inherits: [rule-data]
 
 ```javascript
 // ✅ EMBED: Data that's ALWAYS accessed together
-// One-to-one, One-to-few (≤ 100 embedded docs)
+// One-to-one, One-to-few (<= 100 embedded docs)
 const user = {
   _id: ObjectId(),
   name: "John Doe",
