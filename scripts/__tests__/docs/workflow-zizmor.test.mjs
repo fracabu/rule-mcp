@@ -47,3 +47,12 @@ test("no code-scanner permission is granted to the zizmor job", () => {
 
   assert.doesNotMatch(header, /security-events:\s*write/u, "workflow-level security-events must stay off");
 });
+
+test("the zizmor binary is pinned to an exact release, not `latest`", () => {
+  const step = zizmorStep();
+
+  // zizmor-action defaults `version` to `latest`, so the SHA pin on the action
+  // alone leaves the scanned tool floating: a new zizmor release would add a
+  // rule and turn this job red on a commit that changed nothing.
+  assert.match(step, /^\s*version:\s*"\d+\.\d+\.\d+"\s*$/mu, "an exact zizmor version must be pinned in the step");
+});
