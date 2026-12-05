@@ -39,7 +39,7 @@ function syncSummary(prefs) {
 
   const parts = [prefs.theme && prefs.theme !== "system" ? prefs.theme : null, prefs.contrast === "more" ? "more contrast" : null].filter(Boolean);
 
-  summary.textContent = parts.length > 0 ? `Preferences · ${parts.join(" · ")}` : "Preferences";
+  summary.textContent = parts.length > 0 ? `Preferences - ${parts.join(" - ")}` : "Preferences";
 }
 
 function syncControls(prefs) {

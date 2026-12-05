@@ -110,7 +110,7 @@ export function closeoutLines(closeout, { isMinimal, heading = "###" }) {
 
   const title = closeout.preview ? `${heading} Closeout (preview)` : `${heading} Closeout`;
   const archived = closeout.archived.map((doc) => {
-    const label = `\`${doc.path}\` → ADR ${String(doc.adrNumber).padStart(3, "0")} (\`${doc.adrFile}\`)`;
+    const label = `\`${doc.path}\` -> ADR ${String(doc.adrNumber).padStart(3, "0")} (\`${doc.adrFile}\`)`;
     const handoff = doc.handoffPath ? `; handoff \`${doc.handoffPath}\`` : "";
     const tail = doc.kind === "plans" ? `source file deleted; plan indexes retired${handoff}.` : "source file deleted.";
 

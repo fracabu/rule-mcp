@@ -24,7 +24,7 @@ const INDEX = [
   "```",
   "rel/v0.1.0",
   "├── WS-D  single tracks",
-  "│   ├── export ......................... done → ADR 199",
+  "│   ├── export ......................... done -> ADR 199",
   "│   └── _scripts-mcp-layout.md",
   "```",
   "",
@@ -45,14 +45,14 @@ test("retiring rewrites the snapshot row, the checkbox, the graph leaf and the p
   const { text, changed } = retireFromPlanOfPlans(INDEX, ENTRY);
 
   assert.equal(changed, true);
-  assert.match(text, /\| scripts layout \| _\(retired\)_ \| done → ADR 205 \| own graph \|/, "the row points at the ADR");
+  assert.match(text, /\| scripts layout \| _\(retired\)_ \| done -> ADR 205 \| own graph \|/, "the row points at the ADR");
   assert.match(
     text,
-    /^- \[x\] \[`_scripts-mcp-layout\.md`\]\(_scripts-mcp-layout\.md\) - own graph; retired → \[ADR 205\]\(\.\.\/adr\/205-close-out-plan-scripts-mcp-layout\.md\)\.$/m,
+    /^- \[x\] \[`_scripts-mcp-layout\.md`\]\(_scripts-mcp-layout\.md\) - own graph; retired -> \[ADR 205\]\(\.\.\/adr\/205-close-out-plan-scripts-mcp-layout\.md\)\.$/m,
     "the workstream box is closed and keeps its description",
   );
-  assert.match(text, /^│ {3}└── scripts layout \.\.\. done → ADR 205$/m, "the graph leaf names the closeout");
-  assert.match(text, /^Plan: retired → \[ADR 205\]\(\.\.\/adr\/205-close-out-plan-scripts-mcp-layout\.md\)$/m, "the plan link is retired");
+  assert.match(text, /^│ {3}└── scripts layout \.\.\. done -> ADR 205$/m, "the graph leaf names the closeout");
+  assert.match(text, /^Plan: retired -> \[ADR 205\]\(\.\.\/adr\/205-close-out-plan-scripts-mcp-layout\.md\)$/m, "the plan link is retired");
   assert.doesNotMatch(text, /_scripts-mcp-layout\.md`\]\(_scripts-mcp-layout\.md\) - own graph\./, "the open item is gone");
 });
 
@@ -109,7 +109,7 @@ test("the project patch retires from both indexes and leaves absent files alone"
 
   assert.equal(patched.changed, true);
   assert.deepEqual(patched.files, ["docs/plans/plan-of-plans.md", "docs/plans/skills/_skills-plan.md"]);
-  assert.match(readFileSync(join(root, "docs/plans/plan-of-plans.md"), "utf8"), /done → ADR 205/);
+  assert.match(readFileSync(join(root, "docs/plans/plan-of-plans.md"), "utf8"), /done -> ADR 205/);
   assert.match(readFileSync(join(root, "docs/plans/skills/_skills-plan.md"), "utf8"), /\| retired \|/, "the skills catalog retires the node");
 
   rmSync(root, { recursive: true, force: true });

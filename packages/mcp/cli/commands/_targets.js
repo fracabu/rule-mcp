@@ -114,7 +114,7 @@ function agentCommandsCommand(opts = {}) {
     written += 1;
   }
 
-  print(`agent-commands: wrote ${written}, skipped ${skipped} (${format}) → ${dir}`);
+  print(`agent-commands: wrote ${written}, skipped ${skipped} (${format}) -> ${dir}`);
 }
 
 export { printCommandTargets, agentCommandsCommand };

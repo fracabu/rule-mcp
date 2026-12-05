@@ -1,7 +1,7 @@
 /**
 @module core/agents/transcripts/sessions
 
-Session map for export: list, sort oldest→newest, mark current. No deletes.
+Session map for export: list, sort oldest->newest, mark current. No deletes.
 
 @see docs/plans/_export.md Step 0 (EX-02)
 */

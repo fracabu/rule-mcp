@@ -64,7 +64,7 @@ export function registerUpdateTool() {
           lines.push(result.note);
         }
       } else if (result.available) {
-        lines.push(buildBanner(result) ?? `ℹ️ Update available: ${result.from} → ${result.to}`);
+        lines.push(buildBanner(result) ?? `ℹ️ Update available: ${result.from} -> ${result.to}`);
       } else {
         lines.push(`✅ rule-mcp is already up to date (install: ${detectInstallType()}).`);
       }

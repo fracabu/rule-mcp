@@ -81,7 +81,7 @@ export async function skillsInstallCommand(options = {}) {
       description: s.description,
     })),
     {
-      message: `Select skills to install (scope: ${scope} → ${targetDir})`,
+      message: `Select skills to install (scope: ${scope} -> ${targetDir})`,
       initialValues: preSelected,
       prompt: options.prompt,
     },

@@ -69,7 +69,7 @@ export function run(args, app, env) {
  * @returns {Promise<void>} resolves when the install succeeds
  */
 export function install(app) {
-  process.stdout.write(`[${app.label}] node_modules missing, running pnpm install…\n`);
+  process.stdout.write(`[${app.label}] node_modules missing, running pnpm install...\n`);
 
   return new Promise((resolve, reject) => {
     const child = spawn("pnpm", ["install", "--ignore-workspace", "--prefer-offline"], { cwd: app.dir, stdio: "inherit" });

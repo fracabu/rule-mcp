@@ -33,7 +33,7 @@ test("a wrapped step keeps its continuation lines", () => {
 });
 
 test("a step id wrapped in bold or emphasis still resolves and ticks", () => {
-  // docs/plans/oss.md writes `- [ ] **WS1-T1 - Step 1 (high)**: …`, and the first
+  // docs/plans/oss.md writes `- [ ] **WS1-T1 - Step 1 (high)**: ...`, and the first
   // scanner only read an id that opened the line.
   for (const wrapper of ["**", "__", "_", "*"]) {
     const body = `# demo\n\nStatus: \`in-progress\`\n\n## WS1\n\n- [ ] ${wrapper}WS1-T1 - Step 1${wrapper}: do it.\n`;

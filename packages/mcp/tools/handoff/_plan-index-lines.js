@@ -18,7 +18,7 @@ import { PROGRESS_STATUS, adrLink, basename } from "./_plan-index-shape.js";
  * @returns {string | null}
  */
 export function patchSnapshotRow(line, filename, adrNumber) {
-  if (!line.startsWith("|") || line.includes("done → ADR")) {
+  if (!line.startsWith("|") || line.includes("done -> ADR")) {
     return null;
   }
 
@@ -30,7 +30,7 @@ export function patchSnapshotRow(line, filename, adrNumber) {
   }
 
   cells[at] = " _(retired)_ ";
-  cells[at + 1] = ` done → ADR ${adrNumber} `;
+  cells[at + 1] = ` done -> ADR ${adrNumber} `;
 
   return cells.join("|");
 }
@@ -45,7 +45,7 @@ export function patchSnapshotRow(line, filename, adrNumber) {
 export function patchCheckbox(line, entry) {
   const link = `[\`${entry.filename}\`](${entry.filename})`;
 
-  if (!line.includes(link) || !/^\s*-\s*\[ \]/.test(line) || line.includes("retired →")) {
+  if (!line.includes(link) || !/^\s*-\s*\[ \]/.test(line) || line.includes("retired ->")) {
     return null;
   }
 
@@ -53,7 +53,7 @@ export function patchCheckbox(line, entry) {
   const at = closed.indexOf(link) + link.length;
   const tail = closed.slice(at).replace(/[\s.;]*$/u, "");
 
-  return `${closed.slice(0, at)}${tail}; retired → ${adrLink(entry)}.`;
+  return `${closed.slice(0, at)}${tail}; retired -> ${adrLink(entry)}.`;
 }
 
 /**
@@ -66,11 +66,11 @@ export function patchCheckbox(line, entry) {
 export function patchGraphLeaf(line, entry) {
   const leaf = basename(entry.filename);
 
-  if (!/^\s*[│├└─\s]*[├└]──/.test(line) || !line.includes(leaf) || line.includes("done → ADR")) {
+  if (!/^\s*[│├└─\s]*[├└]──/.test(line) || !line.includes(leaf) || line.includes("done -> ADR")) {
     return null;
   }
 
-  return `${line.slice(0, line.indexOf(leaf))}${entry.label} ... done → ADR ${entry.adrNumber}`;
+  return `${line.slice(0, line.indexOf(leaf))}${entry.label} ... done -> ADR ${entry.adrNumber}`;
 }
 
 /**
@@ -84,11 +84,11 @@ export function patchPlanLink(line, entry) {
   const trimmed = line.trim();
   const label = trimmed.startsWith("Plan:") ? "Plan" : trimmed.startsWith("Orchestrator:") ? "Orchestrator" : "";
 
-  if (label === "" || !line.includes(basename(entry.filename)) || line.includes("done → ADR")) {
+  if (label === "" || !line.includes(basename(entry.filename)) || line.includes("done -> ADR")) {
     return null;
   }
 
-  return `${label}: retired → ${adrLink(entry)}`;
+  return `${label}: retired -> ${adrLink(entry)}`;
 }
 
 /**

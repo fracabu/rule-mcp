@@ -113,7 +113,7 @@ for (const file of scanned) {
   const code = readFileSync(file, "utf8");
   for (const guardrail of SIMPLICITY_GUARDRAILS) {
     if (!guardrail.check(code, { fileName: file }).pass) {
-      offenders.push(`${file} → ${guardrail.id}`);
+      offenders.push(`${file} -> ${guardrail.id}`);
     }
   }
 }

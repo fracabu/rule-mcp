@@ -26,7 +26,7 @@ test("add adds exactly 1 group per click", async ({ page }) => {
   await page.waitForTimeout(500);
 
   const after = await groups.count();
-  console.log(`After 1 click: ${before} → ${after}`);
+  console.log(`After 1 click: ${before} -> ${after}`);
 
   // Must add exactly 1
   expect(after - before).toBe(1);
@@ -35,7 +35,7 @@ test("add adds exactly 1 group per click", async ({ page }) => {
   await addButton.click();
   await page.waitForTimeout(500);
   const after2 = await groups.count();
-  console.log(`After 2 clicks: ${after} → ${after2}`);
+  console.log(`After 2 clicks: ${after} -> ${after2}`);
   expect(after2 - after).toBe(1);
 
   // Remove one
@@ -48,6 +48,6 @@ test("add adds exactly 1 group per click", async ({ page }) => {
   await removeButton.click();
   await page.waitForTimeout(500);
   const afterRemove = await groups.count();
-  console.log(`After remove: ${after2} → ${afterRemove}`);
+  console.log(`After remove: ${after2} -> ${afterRemove}`);
   expect(afterRemove).toBe(after2 - 1);
 });

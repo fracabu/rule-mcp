@@ -21,7 +21,7 @@ export const GRAPH_BONUS = 3;
 /**
  * The skill a project-relative file belongs to, or null.
  *
- * Only `skills/<name>/…` counts, and only when `<name>` is a known skill. A
+ * Only `skills/<name>/...` counts, and only when `<name>` is a known skill. A
  * path under `src/core/skills/` contains the word but is not a skill file.
  *
  * @param {unknown} file

@@ -323,7 +323,7 @@ export function progressRows(results) {
   }));
 }
 
-/** The `ok 6 · warn 1` line. */
+/** The `ok 6 - warn 1` line. */
 export function tallyLine(counts) {
   return ["ok", "warn", "fail", "skip"]
     .filter((status) => counts[status] > 0)

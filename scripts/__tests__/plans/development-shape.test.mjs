@@ -4,7 +4,7 @@
  * ADR 154 amendment (2026-10-31): AI development plans under docs/plans/_*.md
  * carry WSn / WSn-Tx.y and a dual dependency graph.
  * Golden fixture: scripts/__tests__/fixtures/plans/development-shape-golden.md
- * (live plan `_asd-ste100.md` retired → ADR 204).
+ * (live plan `_asd-ste100.md` retired -> ADR 204).
  */
 
 import { strict as assert } from "node:assert";

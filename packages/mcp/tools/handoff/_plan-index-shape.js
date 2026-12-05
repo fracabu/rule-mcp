@@ -12,5 +12,5 @@ export const PROGRESS_STATUS = /^(planned|in-progress|done|blocked|superseded|re
 /** The relative ADR link the indexes use. */
 export const adrLink = (entry) => `[ADR ${entry.adrNumber}](../adr/${entry.adrFile})`;
 
-/** The basename of a plan path: `skills/ai/_x.md` → `_x.md`. */
+/** The basename of a plan path: `skills/ai/_x.md` -> `_x.md`. */
 export const basename = (filename) => filename.split("/").at(-1);

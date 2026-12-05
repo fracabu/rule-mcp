@@ -70,7 +70,7 @@ export function checkCode(skillName, code, context = {}) {
     }
 
     // Baseline JS rules ride every skill (BASELINE_SKILLS). Skip them when the
-    // caller named a non-JS file (.py, .yml, …) so regex style checks do not
+    // caller named a non-JS file (.py, .yml, ...) so regex style checks do not
     // invent braces/blank-line failures on other languages (handoff 29).
     if (typeof g.id === "string" && g.id.startsWith("js-")) {
       const skip = jsSkipResult(code, withHelpers);

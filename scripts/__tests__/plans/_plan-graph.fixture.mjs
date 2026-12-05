@@ -38,7 +38,7 @@ function edges(line) {
     .filter(Boolean);
 }
 
-/** The node id of a plan path: strip leading `_` then `rule-mcp-` → `rule-`. */
+/** The node id of a plan path: strip leading `_` then `rule-mcp-` -> `rule-`. */
 const nodeId = (path) =>
   path
     .split("/")

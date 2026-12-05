@@ -117,7 +117,7 @@ async function main() {
       console.log(`     ${issue.path}`);
       console.log(`     ${issue.message}`);
       if (issue.fixAction) {
-        console.log(`     → ${issue.fixAction}`);
+        console.log(`     -> ${issue.fixAction}`);
       }
       console.log("");
     }

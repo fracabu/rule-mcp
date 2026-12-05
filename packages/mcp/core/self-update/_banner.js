@@ -14,12 +14,12 @@ export function buildBanner(r) {
 
   if (r.updated) {
     if (r.release) {
-      return `🔄 Updating MCP server - rule-mcp upgraded ${r.from || "?"}→${r.to} (${r.release}).`;
+      return `🔄 Updating MCP server - rule-mcp upgraded ${r.from || "?"}->${r.to} (${r.release}).`;
     }
 
     const what = r.changedSkills && r.changedCode ? "skills + code" : r.changedCode ? "code" : r.changedSkills ? "skills" : "";
     const scope = what ? `${what} file(s)` : "file(s)";
-    let message = `🔄 Updating MCP server - rule-mcp updated ${r.from}→${r.to} (${r.count} ${scope}).`;
+    let message = `🔄 Updating MCP server - rule-mcp updated ${r.from}->${r.to} (${r.count} ${scope}).`;
 
     if (r.changedSkills) {
       message += " Skills hot-reloaded.";

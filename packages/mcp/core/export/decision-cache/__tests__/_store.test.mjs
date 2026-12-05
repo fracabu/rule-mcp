@@ -41,7 +41,7 @@ test("putDecision persists schemaVersion and round-trips by fingerprint", () => 
   }, "rule-mcp-dc-");
 });
 
-test("status transitions pending → confirmed → rejected", () => {
+test("status transitions pending -> confirmed -> rejected", () => {
   withHome(() => {
     const projectDir = mkdtempSync(join(tmpdir(), "rule-dc-st-"));
 

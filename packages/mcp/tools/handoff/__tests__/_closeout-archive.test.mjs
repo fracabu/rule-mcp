@@ -27,8 +27,8 @@ test("archive retires the plan from the indexes before deleting it", () => {
   const retired = archived.find((doc) => doc.kind === "plans" && doc.name === "done");
   const patched = readFileSync(join(dir, "docs/plans/plan-of-plans.md"), "utf8");
 
-  assert.match(patched, new RegExp(`done → ADR ${retired.adrNumber}`), "the row names the ADR");
-  assert.match(patched, /^- \[x\] \[`done\.md`\]\(done\.md\) - own graph; retired → \[ADR \d+\]/m, "the workstream box is closed");
+  assert.match(patched, new RegExp(`done -> ADR ${retired.adrNumber}`), "the row names the ADR");
+  assert.match(patched, /^- \[x\] \[`done\.md`\]\(done\.md\) - own graph; retired -> \[ADR \d+\]/m, "the workstream box is closed");
   assert.equal(existsSync(join(dir, "docs/plans/done.md")), false, "the source still leaves");
 
   rmSync(dir, { recursive: true, force: true });

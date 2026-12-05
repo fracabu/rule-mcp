@@ -796,7 +796,7 @@ export const CORPUS = [
     skill: JS,
     label: "bad",
     why: "curly quotes and a single-glyph ellipsis are the tell this project strips",
-    code: `// The cache is the server’s own … nothing else reads it.\nexport const cache = new Map();\n`,
+    code: `// The cache is the server\u2019s own \u2026 nothing else reads it.\nexport const cache = new Map();\n`,
   },
   {
     rule: "ai-no-typographic-chars",

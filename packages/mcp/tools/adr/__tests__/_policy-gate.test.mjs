@@ -50,7 +50,7 @@ test("handoff moment under handoff policy writes the ADR", async () => {
   const text = result.content.map((part) => part.text).join("\n");
 
   assert.match(text, /created:/i);
-  // No git trunk here → pending path (numbers land on trunk).
+  // No git trunk here -> pending path (numbers land on trunk).
   assert.ok(readdirSync(join(project, "docs", "adr", "_pending")).some((name) => name.endsWith(".md")));
 });
 

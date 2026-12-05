@@ -48,7 +48,7 @@ export function syncCommandTargets(opts) {
       // created on first write. readdirSync would throw ENOENT and take the
       // whole removal down with it.
       if (!existsSync(dir)) {
-        print(`  ${label}: no command directory → ${dir}`);
+        print(`  ${label}: no command directory -> ${dir}`);
         continue;
       }
 
@@ -63,7 +63,7 @@ export function syncCommandTargets(opts) {
       }
 
       files += stale.length;
-      print(`  ${opts.dryRun ? "[dry-run] " : ""}${label}: removed ${stale.length} rule* command file(s) → ${dir}`);
+      print(`  ${opts.dryRun ? "[dry-run] " : ""}${label}: removed ${stale.length} rule* command file(s) -> ${dir}`);
       continue;
     }
 
@@ -93,7 +93,7 @@ export function syncCommandTargets(opts) {
 
     const purged = stale.length > 0 ? `, purged ${stale.length} persona file(s)` : "";
 
-    print(`  ${label}: wrote ${rendered.length}${purged} ${format} command file(s) → ${dir}`);
+    print(`  ${label}: wrote ${rendered.length}${purged} ${format} command file(s) -> ${dir}`);
   }
 
   print(`agent-commands: ${opts.remove ? "removed" : "synced"} ${files} file(s) across ${targets.length} directory(ies)`);
