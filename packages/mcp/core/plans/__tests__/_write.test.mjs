@@ -50,7 +50,7 @@ test("writeDevelopmentPlan rejects a path without underscore after normalize fai
 
 test("writeDevelopmentPlan refuses silent overwrite without overwrite:true", () => {
   const dir = seed();
-  const first = writeDevelopmentPlan({ projectDir: dir, slug: "_keep", title: "keep", body: validBody({ title: "keep", workstream: "WS1 — A", task: "a" }) });
+  const first = writeDevelopmentPlan({ projectDir: dir, slug: "_keep", title: "keep", body: validBody({ title: "keep", workstream: "WS1 - A", task: "a" }) });
 
   assert.equal(first.ok, true);
 
@@ -64,7 +64,7 @@ test("writeDevelopmentPlan refuses silent overwrite without overwrite:true", () 
     projectDir: dir,
     slug: "_keep",
     title: "keep",
-    body: validBody({ title: "keep v2", status: "in-progress", workstream: "WS1 — A", task: "a" }),
+    body: validBody({ title: "keep v2", status: "in-progress", workstream: "WS1 - A", task: "a" }),
     overwrite: true,
   });
 

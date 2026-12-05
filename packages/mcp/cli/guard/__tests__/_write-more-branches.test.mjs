@@ -10,8 +10,8 @@ test("a locale file gets no language advice", async () => {
 });
 
 test("a British word and a dash are named, with or without a path", async () => {
-  const withPath = await adviseWrite({ file_path: "notes.txt", content: "The colour — here" });
-  const noPath = await adviseWrite({ content: "The colour — here" });
+  const withPath = await adviseWrite({ file_path: "notes.txt", content: "The colour \u2014 here" });
+  const noPath = await adviseWrite({ content: "The colour \u2014 here" });
 
   assert.match(`${withPath.advice}`, /colour/u);
   assert.match(`${noPath.advice}`, /em\/en dash/u);

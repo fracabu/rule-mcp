@@ -12,7 +12,7 @@
  * not a copy.
  *
  * A workspace root holds more than one project, and `pnpm deploy` there answers
- * `ERR_PNPM_CANNOT_DEPLOY_MANY — Cannot deploy more than 1 project`. The filter
+ * the `ERR_PNPM_CANNOT_DEPLOY_MANY` error. The filter
  * names the package that owns `bin/rule-mcp.js`, which is the one to copy.
  *
  * @see docs/plans/_stable-launcher-outside-the-checkout.md - Phase 1, and the measurement

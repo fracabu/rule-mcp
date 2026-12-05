@@ -16,9 +16,9 @@ Status: \`in-progress\`
 
 ## 5 - Workstreams
 
-### WS-D — Single-document tracks
+### WS-D - Single-document tracks
 
-- [ ] [\`_decision-models.md\`](_decision-models.md) — own dependency graph.
+- [ ] [\`_decision-models.md\`](_decision-models.md) - own dependency graph.
 `;
 
 /** A project that already carries the index. */
@@ -31,7 +31,7 @@ export function seed() {
 }
 
 /** A body that satisfies the shape: workstream, task, graph, diagram and a link. */
-export function validBody({ title = "example track", status = "planned", workstream = "WS1 — Setup", task = "scaffold" } = {}) {
+export function validBody({ title = "example track", status = "planned", workstream = "WS1 - Setup", task = "scaffold" } = {}) {
   return [
     `# Plan: ${title}`,
     "",

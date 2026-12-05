@@ -17,11 +17,11 @@ Shared files: none
 
 Reference: [plan-of-plans](plan-of-plans.md).
 
-### WS1 — Setup
+### WS1 - Setup
 
 - [ ] **WS1-T1** Create the module
   - [ ] WS1-T1.1 Add the test
 
-### WS2 — Finish
+### WS2 - Finish
 
 - [ ] **WS2-T1** Close the gate

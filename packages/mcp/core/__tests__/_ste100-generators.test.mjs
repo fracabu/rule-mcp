@@ -96,10 +96,10 @@ test("ADR English gate also rejects STE100 banned patterns", () => {
 
   const emDash = adrEnglishOffenses({
     title: "Split the module",
-    context: "The file is too large — split it.",
+    context: "The file is too large \u2014 split it.",
   });
   assert.ok(
-    emDash.some((offense) => /em-dash|em dash|STE100|\\u2014|—/i.test(offense) || offense.includes("em-dash")),
+    emDash.some((offense) => /em-dash|em dash|STE100|\\u2014|\u2014/i.test(offense) || offense.includes("em-dash")),
     "em dash is an ADR offense",
   );
 });

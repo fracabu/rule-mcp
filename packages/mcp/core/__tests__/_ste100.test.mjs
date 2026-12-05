@@ -51,7 +51,7 @@ test("scanSte100Prose flags em dashes, utilize, and stacked hedges", () => {
   assert.equal(clean.ok, true);
   assert.deepEqual(clean.findings, []);
 
-  const emDash = scanSte100Prose("Open the file — then save it.");
+  const emDash = scanSte100Prose("Open the file \u2014 then save it.");
   assert.equal(emDash.ok, false);
   assert.ok(emDash.findings.some((finding) => finding.id === "em-dash"));
 

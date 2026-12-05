@@ -1,7 +1,7 @@
 /**
  * WS1 layout contract for docs/plans/_scripts-mcp-layout.md.
  *
- * Layout contract for the pnpm workspace (WS1–WS6).
+ * Layout contract for the pnpm workspace (WS1-WS6).
  */
 import { strict as assert } from "node:assert";
 import { existsSync, readFileSync, readdirSync } from "node:fs";

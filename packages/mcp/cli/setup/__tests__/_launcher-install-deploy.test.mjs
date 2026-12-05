@@ -4,7 +4,7 @@
 The deploy command line, which the launcher's layout tests do not see.
 
 A workspace root holds more than one project, so `pnpm deploy` there answers
-`ERR_PNPM_CANNOT_DEPLOY_MANY — Cannot deploy more than 1 project`. The filter is
+`ERR_PNPM_CANNOT_DEPLOY_MANY`, which is what a workspace root with more than one project answers. The filter is
 what names the one project to copy, and the checkout's own manifest is what names
 it: a hardcoded package name would rot at the next rename.
 */

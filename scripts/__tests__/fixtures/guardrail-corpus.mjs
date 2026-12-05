@@ -310,7 +310,7 @@ export const CORPUS = [
     skill: JS,
     label: "bad",
     why: "an em dash in prose is the tell this project strips",
-    code: `// The cache is deterministic — the same call returns the same answer.\nexport const cache = new Map();\n`,
+    code: `// The cache is deterministic \u2014 the same call returns the same answer.\nexport const cache = new Map();\n`,
   },
   {
     rule: "ai-no-emdash",
