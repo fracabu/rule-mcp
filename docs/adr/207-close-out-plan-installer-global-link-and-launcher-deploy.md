@@ -27,7 +27,7 @@ plan record docs/plans/_installer-global-link-and-launcher-deploy.md, "Plan: Ins
 
 Two failures reported after `pnpm uninstall` + `pnpm setup`:
 
-1. `ERR_PNPM_GLOBAL_BIN_CONFLICT` on `pnpm install -g .` — uninstall never removed pnpm global link entry. `linkCandidates()` answered `~/Library/pnpm/global/v11/node_modules/rule-mcp` (nonexistent) while real entry was `~/Library/pnpm/bin/global/v11/<hash>/node_modules/rule-mcp-workspace`. 2. `Launcher copy — Command failed: pnpm deploy --prod --legacy ~/.rule-mcp/launcher/0.1.0` — `ERR_PNPM_CANNOT_DEPLOY_MANY` from three-project workspace root, plus empty launcher directory left behind.
+1. `ERR_PNPM_GLOBAL_BIN_CONFLICT` on `pnpm install -g .` - uninstall never removed pnpm global link entry. `linkCandidates()` answered `~/Library/pnpm/global/v11/node_modules/rule-mcp` (nonexistent) while real entry was `~/Library/pnpm/bin/global/v11/<hash>/node_modules/rule-mcp-workspace`. 2. `Launcher copy - Command failed: pnpm deploy --prod --legacy ~/.rule-mcp/launcher/0.1.0` - `ERR_PNPM_CANNOT_DEPLOY_MANY` from three-project workspace root, plus empty launcher directory left behind.
 
 third, aggravating defect: global bin was installed twice (`postinstall` plus [reinstall.sh](../../scripts/reinstall.sh)), with stderr dropped on first.
 

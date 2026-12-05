@@ -10,7 +10,7 @@
 1. **New track** [`docs/plans/_asd-ste100.md`](../plans/_asd-ste100.md) registered in [`plan-of-plans.md`](../plans/plan-of-plans.md) as **WS-G**.
 2. **Scope of plan:** ASD-STE100 writing at ~80% for every markdown surface this MCP helps create (plans, reviews, audits, ADR, handoff, newsletter/release notes, comments, impersonation); development-plan shape `WSn` / `WSn-Tx.y` with edge list **and** diagram; evaluate which tools/skills must honor `.gitignore`.
 3. **Canonical directive (to implement next):** write in ASD-STE100 style at about 80%. Prefer short sentences, active voice, one idea per sentence, and same word for same thing. Keep ~20% natural tone. Prefer concrete verbs and named artifacts over abstract nouns.
-4. Export / host / launcher remain closed (ADR 190–203). Handoff 38 still accurate for that closeout.
+4. Export / host / launcher remain closed (ADR 190-203). Handoff 38 still accurate for that closeout.
 
 ## State
 

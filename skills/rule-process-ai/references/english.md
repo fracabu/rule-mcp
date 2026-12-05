@@ -3,14 +3,14 @@
 > Absorbed from `rule-styleguide-english` into `rule-process-ai`. The rules it documents are the `ai-*` guardrails this skill owns.
 
 The house language of every file, comment, identifier, prompt and document this
-server helps generate is **English**, written in **American spelling** — even
+server helps generate is **English**, written in **American spelling** - even
 when the user writes their request in another language (the request stays as
 they wrote it; the generated artifact is English). `rule_tool_check` enforces
 this on every skill with two guardrails you cannot switch off:
 
-- `fp-american-english` — British → US spellings in prose, comments and
+- `fp-american-english` - British → US spellings in prose, comments and
   string literals (the `-our` / `-ise` / `-re` / `-ogue` families).
-- `en-english-only-prose` — non-English prose in comments, identifiers and
+- `en-english-only-prose` - non-English prose in comments, identifiers and
   whole `.md` documents.
 
 ## Rules
@@ -64,7 +64,7 @@ this on every skill with two guardrails you cannot switch off:
 
 The full stem families (`-our`, `-ise`, `-re`, `-ogue`) live in
 `packages/mcp/core/text/fingerprint/`, with the dictionary in
-`_fingerprint.data.js` — the same dictionary that powers the guardrail, so
+`_fingerprint.data.js` - the same dictionary that powers the guardrail, so
 what this skill documents and what the gate blocks cannot drift.
 
 ## What to do on failure

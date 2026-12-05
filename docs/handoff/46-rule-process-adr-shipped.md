@@ -7,14 +7,14 @@
 
 ## Done
 
-1. **Handoff 45 verified** — 2976 tests with 2973 passing, `pnpm census:check` current, two merge commits. One tool bug found: handon prints pending ADR path as `_pending/<slug>` without `docs/adr/`, so `git ls-files` reports it untracked; file exists and is committed.
+1. **Handoff 45 verified** - 2976 tests with 2973 passing, `pnpm census:check` current, two merge commits. One tool bug found: handon prints pending ADR path as `_pending/<slug>` without `docs/adr/`, so `git ls-files` reports it untracked; file exists and is committed.
 2. **WS-C node rule-process-adr, 22 of 22, retired into ADR 202.** Five commits, one per concern:
    - `3bad2aec` two Phase 0 decision records (ADR conventions, guardrail design), both pending until trunk;
    - `5cd088b8` six rules, six fixture trees, twelve corpus pairs and legacy list;
    - `1acae910` tool gaps: `endsWhen`, repeatable `--alternatives`, two-way supersede with its refusal;
    - `7752aa33` skill body, rewritten around what tool writes and five conventions;
    - `7b0fb912` closeout into ADR 202.
-3. **six rules** — `adr-file-naming`, `adr-status-vocabulary`, `adr-author-line`, `adr-ends-when`, `adr-index-derived`, `adr-english`, all advisory, declared in skill frontmatter, with `rule-process-ai` file shape.
+3. **six rules** - `adr-file-naming`, `adr-status-vocabulary`, `adr-author-line`, `adr-ends-when`, `adr-index-derived`, `adr-english`, all advisory, declared in skill frontmatter, with `rule-process-ai` file shape.
 4. **legacy list is measurement**, not plan's estimate: 42 records use `Deciders` instead of `Author`, 153 keep generated ends-when placeholder, 10 carry free-form status or supersede with no successor, 2 trip English scanner. suite asserts every entry still fails and that no record outside list does.
 
 ## Findings worth carrying forward

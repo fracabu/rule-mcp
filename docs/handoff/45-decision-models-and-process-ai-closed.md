@@ -7,12 +7,12 @@
 
 ## Done
 
-1. **Handoff 44 verified** — every claim held: 2976 tests with 2973 passing, `pnpm census:check` current, `rule-process-ai` at 21/23, two merge commits, clean tree. two "modified since" files were commits inside range, not pending edits.
-2. **DM-04 closed by its kill criterion** — Italian slice was re-measured and is unchanged (2/8 exact, 3/8 top-or-alternative, 5/8 `unknown`), and English is unchanged (77/95 exact, 91/95 top-or-alternative). harness and registry ship; Italian routing claim is dropped. swap cost stays in record: cold Italian 1415 ms, English after Italian 216 ms, third Italian call answered from decision cache.
-3. **`_decision-models.md` retired into ADR 200** — sweep deleted source and updated `plan-of-plans.md`; ADR 200 gained `## Measurement` and `## Durable choices` sections by hand, because sweep copies only checkboxes.
-4. **Test follows document** — `export-step8-docs.test.mjs` read deleted plan; it now asserts same three properties on ADR 200.
-5. **Three blocked prose rules settled** — `ai-plain-sentence-length` ships with 25-word cap (ASD-STE100's descriptive limit) on documents only; `ai-identifier-english` stays covered by `ai-english-only-prose` and its dictionary grows on real miss; `ai-terminology-consistency` is dropped until glossary exists. decision sits in ADR `232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md`, numbered when it lands on trunk.
-6. **`rule-process-ai` closed at 23/23** — sweep archived it as ADR 201 and `_skills-plan.md` row now reads `retired`. renderer truncates at 20 items, so three Phase 4 steps are spelled out under Outcome line.
+1. **Handoff 44 verified** - every claim held: 2976 tests with 2973 passing, `pnpm census:check` current, `rule-process-ai` at 21/23, two merge commits, clean tree. two "modified since" files were commits inside range, not pending edits.
+2. **DM-04 closed by its kill criterion** - Italian slice was re-measured and is unchanged (2/8 exact, 3/8 top-or-alternative, 5/8 `unknown`), and English is unchanged (77/95 exact, 91/95 top-or-alternative). harness and registry ship; Italian routing claim is dropped. swap cost stays in record: cold Italian 1415 ms, English after Italian 216 ms, third Italian call answered from decision cache.
+3. **`_decision-models.md` retired into ADR 200** - sweep deleted source and updated `plan-of-plans.md`; ADR 200 gained `## Measurement` and `## Durable choices` sections by hand, because sweep copies only checkboxes.
+4. **Test follows document** - `export-step8-docs.test.mjs` read deleted plan; it now asserts same three properties on ADR 200.
+5. **Three blocked prose rules settled** - `ai-plain-sentence-length` ships with 25-word cap (ASD-STE100's descriptive limit) on documents only; `ai-identifier-english` stays covered by `ai-english-only-prose` and its dictionary grows on real miss; `ai-terminology-consistency` is dropped until glossary exists. decision sits in ADR `232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md`, numbered when it lands on trunk.
+6. **`rule-process-ai` closed at 23/23** - sweep archived it as ADR 201 and `_skills-plan.md` row now reads `retired`. renderer truncates at 20 items, so three Phase 4 steps are spelled out under Outcome line.
 
 ## State
 

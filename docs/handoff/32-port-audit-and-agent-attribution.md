@@ -7,10 +7,10 @@
 
 ## Done
 
-1. **Handoff 31 verified, not trusted** — ADRs 187, 190–192, 194–197 read as `accepted` in `docs/adr/`, and 195/196 confirmed. One claim was stale: handoff 31 said work was on `main` "exists, not checked out", while `rel/v0.1.0` was checked out and is branch its own resume prompt named. No closeout writes were pending, so no `docs(adr)` sweep commit was needed.
-2. **Port audit, plan's open step** — sibling checkout is not on this machine, so diff ran against plan's steps and tree: seven subsystems landed and each kept something this repository already did better (numbering doctor `-M70%`, one host table with legacy paths, Junie path, ADR policy order, pending-ADR merge driver, features catalog, project scope). Recorded in `docs/plans/installer-scope-adr-policy-features.md`.
-3. **Attribution is per agent (plan step 7 rewritten)** — step was Claude Code switch; it is now `_attribution.data.js`: one row per agent in `allAgents()` (23 today) with `{ agent, mechanism, file, key, keep, hide, evidence }`, mechanism one of `commit-trailer`, `pr-body`, `tool-signature`, `none`. row is written only with cited vendor page; unverified row has no values and produces no writer. `applyAttribution(agent, text, { mode })` keeps invariants: user value stays, `hide` undoes only what install wrote, unparseable file is refused, non-project install writes nothing into project.
-4. **false closeout, undone** — `rule_tool_handoff` archived plan into ADR 189 and deleted source file, because only checkbox in `## Steps` had been checked. Restored plan from `HEAD`, re-applied this session's edits, deleted ADR 189, restored `ADR.md`, and set `Status: in-progress` with five remaining open boxes so sweep can read plan's real state. duplicated `Notes:` line in header went with it.
+1. **Handoff 31 verified, not trusted** - ADRs 187, 190-192, 194-197 read as `accepted` in `docs/adr/`, and 195/196 confirmed. One claim was stale: handoff 31 said work was on `main` "exists, not checked out", while `rel/v0.1.0` was checked out and is branch its own resume prompt named. No closeout writes were pending, so no `docs(adr)` sweep commit was needed.
+2. **Port audit, plan's open step** - sibling checkout is not on this machine, so diff ran against plan's steps and tree: seven subsystems landed and each kept something this repository already did better (numbering doctor `-M70%`, one host table with legacy paths, Junie path, ADR policy order, pending-ADR merge driver, features catalog, project scope). Recorded in `docs/plans/installer-scope-adr-policy-features.md`.
+3. **Attribution is per agent (plan step 7 rewritten)** - step was Claude Code switch; it is now `_attribution.data.js`: one row per agent in `allAgents()` (23 today) with `{ agent, mechanism, file, key, keep, hide, evidence }`, mechanism one of `commit-trailer`, `pr-body`, `tool-signature`, `none`. row is written only with cited vendor page; unverified row has no values and produces no writer. `applyAttribution(agent, text, { mode })` keeps invariants: user value stays, `hide` undoes only what install wrote, unparseable file is refused, non-project install writes nothing into project.
+4. **false closeout, undone** - `rule_tool_handoff` archived plan into ADR 189 and deleted source file, because only checkbox in `## Steps` had been checked. Restored plan from `HEAD`, re-applied this session's edits, deleted ADR 189, restored `ADR.md`, and set `Status: in-progress` with five remaining open boxes so sweep can read plan's real state. duplicated `Notes:` line in header went with it.
 
 ## Commits this handoff window
 
@@ -28,7 +28,7 @@
 - Steps 8 leftovers (`rule-mcp project add|remove`, `update` walk, Claude extras in project scope, wizard Scope UI), 9 (path completion), 10 (project rules block), 11 (docs) stay as written in plan.
 - `rule_tool_handoff` over MCP timed out at 60 s on second run; CLI `rule-mcp handoff --no-archive` produced same renderer in about same time and wrote nothing.
 - 2 merge commits (`e9d29e8e`, `df6ba117`) remain in 330-commit feature range; linearize only with owner confirmation.
-- Guardrails on this tree: 2 of 7 project checks fail, both pre-existing — 5 import cycles under `src/transport/session-registry/`, 48 symbols with no incoming edge — plus 2 advisory checks. Nothing in this session touched `src/`.
+- Guardrails on this tree: 2 of 7 project checks fail, both pre-existing - 5 import cycles under `src/transport/session-registry/`, 48 symbols with no incoming edge - plus 2 advisory checks. Nothing in this session touched `src/`.
 
 ### Resume Prompt
 

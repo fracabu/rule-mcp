@@ -7,13 +7,13 @@
 
 ## Done
 
-1. **Reference audit closed** — F1, F2 and F3 are marked resolved in `docs/plans/_plan-of-plans-reference.md` with evidence that closed them: 92 plans carry `## Dependency graph`, Stage 3 split reads `3.1 < 3.2` in test, and both toolchain plans run in Stage 4. Open boxes in that file: 8 → 5.
-2. **WS-C opened** — first node with closed edges is `rule-process-ai`, and its Phase 0, Phase 1 and Phase 3 are complete. node sits at 21/23.
-3. **reduction signal** — `SKILL.md` names four phrase families, lowercase substring rule and English-only limit. `SCOPE_CHALLENGES` (its own fixture, because `routing-corpus.mjs` is at its ratchet) pins one prompt per family, and suite asserts both signal and route.
-4. **Spelling map completed** — `-ogue` narrowed to `catal|dial|anal` so `monologue`, `epilogue`, `prologue` and `travelogue` stay; medical family, `-lled`/`-lling` family and single words (`sceptre`, `manoeuvre`, `tyre`, `jewellery`, `sulphur`, `mediaeval`,...) added. Tests T3.6-T3.9 were red first.
-5. **Prose rules** — `ai-bidi-controls` blocks any invisible direction override; `ai-no-emoji` reads documents only (source glyphs are interface copy); `ai-nfc-text` compares NFC normalization; `ai-repeated-opener` and `ai-structural-tells` read documents. Corpus pairs live in `scripts/__tests__/fixtures/prose-corpus.mjs`, merged in `_scores.fixture.mjs`, because shared corpus may only shrink.
-6. **Routers** — seven missing rows added across five area routers, and `ROUTER_GAPS` is empty. No area waits for leaf, so `DEPENDENCIES.md` needed no new entry.
-7. **Gates** — corpus, routing corpus, reminder, enforcement and docs-accuracy green; `pnpm census:check` current; `pnpm test:all` 2976 tests, 2973 pass, 0 fail, 3 skip. `pnpm lint` is red repo-wide (2,247 errors, nearly all `unicorn/no-asterisk-prefix-in-documentation-comments`) on files this session never touched, so gate cannot pass until that config is reconciled; files touched here pass eslint on their own.
+1. **Reference audit closed** - F1, F2 and F3 are marked resolved in `docs/plans/_plan-of-plans-reference.md` with evidence that closed them: 92 plans carry `## Dependency graph`, Stage 3 split reads `3.1 < 3.2` in test, and both toolchain plans run in Stage 4. Open boxes in that file: 8 → 5.
+2. **WS-C opened** - first node with closed edges is `rule-process-ai`, and its Phase 0, Phase 1 and Phase 3 are complete. node sits at 21/23.
+3. **reduction signal** - `SKILL.md` names four phrase families, lowercase substring rule and English-only limit. `SCOPE_CHALLENGES` (its own fixture, because `routing-corpus.mjs` is at its ratchet) pins one prompt per family, and suite asserts both signal and route.
+4. **Spelling map completed** - `-ogue` narrowed to `catal|dial|anal` so `monologue`, `epilogue`, `prologue` and `travelogue` stay; medical family, `-lled`/`-lling` family and single words (`sceptre`, `manoeuvre`, `tyre`, `jewellery`, `sulphur`, `mediaeval`,...) added. Tests T3.6-T3.9 were red first.
+5. **Prose rules** - `ai-bidi-controls` blocks any invisible direction override; `ai-no-emoji` reads documents only (source glyphs are interface copy); `ai-nfc-text` compares NFC normalization; `ai-repeated-opener` and `ai-structural-tells` read documents. Corpus pairs live in `scripts/__tests__/fixtures/prose-corpus.mjs`, merged in `_scores.fixture.mjs`, because shared corpus may only shrink.
+6. **Routers** - seven missing rows added across five area routers, and `ROUTER_GAPS` is empty. No area waits for leaf, so `DEPENDENCIES.md` needed no new entry.
+7. **Gates** - corpus, routing corpus, reminder, enforcement and docs-accuracy green; `pnpm census:check` current; `pnpm test:all` 2976 tests, 2973 pass, 0 fail, 3 skip. `pnpm lint` is red repo-wide (2,247 errors, nearly all `unicorn/no-asterisk-prefix-in-documentation-comments`) on files this session never touched, so gate cannot pass until that config is reconciled; files touched here pass eslint on their own.
 
 ## State
 

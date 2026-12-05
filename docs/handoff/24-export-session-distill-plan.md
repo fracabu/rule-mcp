@@ -54,5 +54,5 @@ Resume work on rule-mcp from `docs/handoff/24-export-session-distill-plan.md`.
 Run `rule_tool_handon` first: it checks which claims in this handoff still hold before any of them are trusted.
 The export audit/review/plan and the locked interview table record what was decided; do not re-ask answered questions.
 Every commit is `type(scope): subject`; the commit-msg hook rejects a scope-less message.
-First step: implement plan Step 0 on `feat/export` — session map list/sort and current-session detection for pi/claude/codex/opencode with failing tests first; no session deletes.
+First step: implement plan Step 0 on `feat/export` - session map list/sort and current-session detection for pi/claude/codex/opencode with failing tests first; no session deletes.
 ```

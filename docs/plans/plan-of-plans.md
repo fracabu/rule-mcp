@@ -27,8 +27,8 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 | host integration                | _(retired)_              | done → ADR 191  | 37/37; per-host tokens deferred (pending ADR close-host-…)                          |
 | launcher                        | _(retired)_              | done → ADR 192  | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-…)                         |
 | port / installer scope          | _(retired)_              | done → ADR 189  | file gone; HARD edge to host plan satisfied                                         |
-| export                          | _(retired)_              | done → ADR 190  | Steps 0–8 complete 2026-10-31; review/audit → ADR 193/203                           |
-| scripts layout                  | _(retired)_              | done → ADR 196  | WS0–WS7 closed 2026-11-01; product ADR pending land                                 |
+| export                          | _(retired)_              | done → ADR 190  | Steps 0-8 complete 2026-10-31; review/audit → ADR 193/203                           |
+| scripts layout                  | _(retired)_              | done → ADR 196  | WS0-WS7 closed 2026-11-01; product ADR pending land                                 |
 | decision models                 | _(retired)_              | done → ADR 200  | own graph                                                                           |
 | ASD-STE100 writing + plan shape | _(retired)_              | done → ADR 195  | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100…  |
 | plan-graph audit                | _(retired)_              | done → ADR 204  | history (ADR 162)                                                                   |
@@ -56,7 +56,7 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | Group                                      | Orchestrator                      | State                                                                            |
 | ------------------------------------------ | --------------------------------- | -------------------------------------------------------------------------------- |
 | skills catalog                             | `skills/_skills-plan.md`          | in progress: npm/uv/cargo-release retired (ADR 197-208)                          |
-| host + launcher (installer infrastructure) | this file, workstreams A–B        | both done                                                                        |
+| host + launcher (installer infrastructure) | this file, workstreams A-B        | both done                                                                        |
 | single-document tracks                     | each plan's `## Dependency graph` | Pi, OSS readiness and surface audit can start; publication waits for both audits |
 | audit execution runbook                    | none                              | retired 2026-11-06: both audits it served are closed                             |
 | repository policy / OSS Stage 0            | ADR 127 + handoff 27              | closed                                                                           |
@@ -111,39 +111,39 @@ main
 
 Execute one workstream at a time when it touches shared files (section 8). Otherwise WS-A, WS-B, WS-D and WS-G may proceed in parallel when they do not share files. WS-C serializes on the five shared catalog files named in `_skills-plan.md`. Prefer WS-G (STE100 writing) before new prose-heavy plan work on WS-D.
 
-### WS-A — Host integration closeout
+### WS-A - Host integration closeout
 
 Plan: retired → [ADR 191](../adr/191-close-out-plan-mcp-host-integration-depth.md)
 
 - [x] Port plan closed (ADR 189); HARD edge satisfied.
-- [x] Phases 0–5 of the host plan (35/37 checkboxes).
-- [x] Close or explicitly defer the two remaining boxes (per-host token measurement / E2E host driver). Hook cost closed by ADR 178–189; per-host tokens deferred until an in-repo E2E driver exists (pending ADR `close-host-integration-depth-with-deferred-per-host-token-measurement`).
+- [x] Phases 0-5 of the host plan (35/37 checkboxes).
+- [x] Close or explicitly defer the two remaining boxes (per-host token measurement / E2E host driver). Hook cost closed by ADR 178-189; per-host tokens deferred until an in-repo E2E driver exists (pending ADR `close-host-integration-depth-with-deferred-per-host-token-measurement`).
 - [x] Mark the plan `done` and fold residual decisions into an ADR at handoff.
 
-### WS-B — Launcher Phase 4
+### WS-B - Launcher Phase 4
 
 Plan: retired → [ADR 192](../adr/192-close-out-plan-stable-launcher-outside-the-checkout.md)
 
-- [x] Phases 1–3: deploy-based copy, resolution order, skip recording (handoff 36).
+- [x] Phases 1-3: deploy-based copy, resolution order, skip recording (handoff 36).
 - [x] Phase 4: `setup --uninstall` removes `~/.rule-mcp/launcher/` then the shim; `docs/04-operations.md`; pending ADR `the-launcher-owns-a-copy-outside-the-checkout`.
 - [x] Mark the plan `done`.
 
-### WS-C — Skills catalog (delegated)
+### WS-C - Skills catalog (delegated)
 
 Orchestrator: [`skills/_skills-plan.md`](skills/_skills-plan.md)
 
 - [x] Format contract on every skill node (ADR 146); Stage 7 id-mismatch finding owned by that test.
 - [x] Three release nodes done (`rule-process-npm/uv/cargo-release`); retired → [ADR 197](../adr/197-close-out-plan-rule-mcp-process-cargo-release.md), [ADR 198](../adr/198-close-out-plan-rule-mcp-process-npm-release.md), [ADR 199](../adr/199-close-out-plan-rule-mcp-process-uv-release.md).
 - [ ] Take the first node whose edges are closed in the current `_skills-plan` stage; one commit per stage; human gates as that file lists.
-- [ ] Exhaust stages 0–10 until every catalog node is `done` or `superseded`.
+- [ ] Exhaust stages 0-10 until every catalog node is `done` or `superseded`.
 
 ### WS-D - Single-document tracks and publication preparation
 
 Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and surface plans can advance independently, but serialize their ADR and repository-document writes. The publication cutover cannot start until both close.
 
-- [x] export — Steps 0–8 complete; retired → [ADR 190](../adr/190-close-out-plan-export.md) (review ADR 193, audit ADR 194).
-- [x] scripts-layout — WS0–WS7 complete; retired → [ADR 196](../adr/196-close-out-plan-scripts-mcp-layout.md); product ADR pending `docs/adr/231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md`.
-- [x] decision models — DM-04 closed by its kill criterion: the harness and the registry ship, the Italian routing claim is dropped; retired → [ADR 200](../adr/200-close-out-plan-decision-models.md).
+- [x] export - Steps 0-8 complete; retired → [ADR 190](../adr/190-close-out-plan-export.md) (review ADR 193, audit ADR 194).
+- [x] scripts-layout - WS0-WS7 complete; retired → [ADR 196](../adr/196-close-out-plan-scripts-mcp-layout.md); product ADR pending `docs/adr/231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md`.
+- [x] decision models - DM-04 closed by its kill criterion: the harness and the registry ship, the Italian routing claim is dropped; retired → [ADR 200](../adr/200-close-out-plan-decision-models.md).
 - [x] [`_pi-integration-and-debt.md`](_pi-integration-and-debt.md) - WS1 installed-skill verification and WS2 catalog debt remain; retired → [ADR 242](../adr/242-close-out-plan-pi-integration-and-debt.md).
 - [x] [`_oss-readiness-and-repo-health.md`](_oss-readiness-and-repo-health.md) - registration is complete. WS1 records the four repository decisions; retired → [ADR 208](../adr/208-close-out-plan-oss-readiness-and-repo-health.md).
 - [x] [`_tool-and-skill-surface-audit.md`](_tool-and-skill-surface-audit.md) - closed 2026-11-06: counts guarded by a test, catalog documents refreshed, proposed ADRs decided, orchestrator deduplicated.
@@ -159,7 +159,7 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
 - [ ] [`_dependency-sweep-closeout.md`](_dependency-sweep-closeout.md) - WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation).
 
-### WS-G — ASD-STE100 writing and AI plan shape
+### WS-G - ASD-STE100 writing and AI plan shape
 
 Retired → [ADR 195](../adr/195-close-out-plan-asd-ste100.md). Product decision pending: `docs/adr/230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md`.
 
@@ -169,20 +169,20 @@ Retired → [ADR 195](../adr/195-close-out-plan-asd-ste100.md). Product decision
 - [x] WS4 evaluate (then implement) which tools/skills must honor `.gitignore`.
 - [x] WS5 docs, census, ADR, handoff closeout.
 
-### WS-E — Superseded / historical (no execution)
+### WS-E - Superseded / historical (no execution)
 
 - [x] Six area guardrail plans retired after their 76 rule IDs moved to owning skill plans.
 - [x] [`_plan-of-plans-reference.md`](_plan-of-plans-reference.md) retired (ADR 162).
-- [x] Cross-branch stages 3–5 retired (ADR 172).
+- [x] Cross-branch stages 3-5 retired (ADR 172).
 
-### WS-F — Owner merge to `main`
+### WS-F - Owner merge to `main`
 
 - [x] Owner merged to `main` on 2026-11-06 by the cutover itself (ADR 205). There is no merge request: the branch is the history.
 
 ## 6 - Protocol: how the agent picks the next node
 
 1. Read section 5; take the first open checkbox whose edges in section 4 are closed.
-2. If the node is a skill plan, open `skills/_skills-plan.md` and take its next node — do not invent order here.
+2. If the node is a skill plan, open `skills/_skills-plan.md` and take its next node - do not invent order here.
 3. Work on `main` only; it is the only branch (ADR 205).
 4. Close the node's own checkboxes; run its gates plus section 8 shared gates.
 5. Commit `type(scope): subject`; docs in their own commit when possible; push only when the owner asks.
@@ -194,34 +194,34 @@ A node that cannot finish is marked `blocked` with the blocking edge, never move
 
 Kept so the fold and retirement remain auditable. Not a queue.
 
-### Stage 0 — Project policy — done 2026-10-22
+### Stage 0 - Project policy - done 2026-10-22
 
 - [x] ADR 127 + OSS-01..08 closed with tests.
 
-### Stage 1 — Fold `dm` — done 2026-10-22
+### Stage 1 - Fold `dm` - done 2026-10-22
 
 - [x] `decision-models` folded; `feat/decision-models` retired as plan owner.
 
-### Stage 2 — Retrofit `ex` and `nyx` — done 2026-10-22
+### Stage 2 - Retrofit `ex` and `nyx` - done 2026-10-22
 
 - [x] `_export.md` and `_2026-10-01-scripts-mcp-layout.md` carry graph lines.
 
-### Stages 3–5 — Merges into `feat/evolution` — retired 2026-10-25
+### Stages 3-5 - Merges into `feat/evolution` - retired 2026-10-25
 
 - [x] Recorded as retired (ADR 172); content already in this tree.
 
-### Stage 6 — Hand over to the owner
+### Stage 6 - Hand over to the owner
 
 - [ ] Same as WS-F.
 
-### Stage 7 — Format on every plan
+### Stage 7 - Format on every plan
 
 - [x] ADR 146 contract on catalog nodes.
 - [ ] Skills-plan test id sweep if any assertion still mismatches after the `_` rename (strip leading `_` then `rule-mcp-` → `rule-`).
 
-### Stage 8–10 — Catalog / installer / launcher
+### Stage 8-10 - Catalog / installer / launcher
 
-Superseded as an execution queue by workstreams A–C above; checkbox progress lives there.
+Superseded as an execution queue by workstreams A-C above; checkbox progress lives there.
 
 ## 8 - Shared files (serialize)
 
@@ -266,7 +266,7 @@ Shared files: `docs/plans/plan-of-plans.md` only. Generated documents belong to 
 - **Underscore index rule.** Only this file is an unprefixed executable plan. A new plan under `docs/plans/` must start with `_` and be registered in section 1 and the matching workstream. The support-runbook exception was `_deepseek-prompts.md`, retired 2026-11-06; a new support runbook needs its own entry in section 1.
 - **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100…`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
 - **Host plan almost done.** Do not reopen closed host phases; close the two open boxes or defer with an ADR.
-- **Launcher Phase 4 is the last launcher work.** Phases 1–3 already shipped (handoff 36); measurement chose `pnpm deploy --prod --legacy`, not `pnpm pack`.
+- **Launcher Phase 4 is the last launcher work.** Phases 1-3 already shipped (handoff 36); measurement chose `pnpm deploy --prod --legacy`, not `pnpm pack`.
 - **`main` diverged ~870 commits.** Merge is a review, not a cherry-pick.
 - **Remote `feat/*` still exist.** Deleting them is a repository decision, not this plan's.
 - **Prettier debt (~74 files)** can fail `pre-push` independently of launcher health; reformatting is a separate decision.

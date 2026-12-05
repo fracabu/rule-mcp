@@ -7,13 +7,13 @@
 
 ## Done
 
-1. **Shared workflow reader** — `src/core/guardrails/workflow/` (`_lines.js` 134 lines, `index.js` 100, ADR 053): entries, nested maps, `- ` items and block scalars by indentation, no YAML dependency. It returns `null` for tabs, anchor or merge key on `jobs:`, so rule passes on file it cannot follow instead of blocking release on parser limitation. `parseWorkflow` joined `GUARDRAIL_HELPERS` (ADR 081 contract change). 10 tests.
-2. **Fixture corpus** — 39 labeled snippets for release rules, each rule plus code it must judge, including ones that protect boundary: CI job that publishes nothing, token inside comment, GitLab pipeline, `cargo publish --dry-run`. Every rule id sits at precision 1.00 and recall 1.00.
-3. **npm release rules** — 8 rules and body cut from 321 to 164 lines, with `references/publish-workflow.md` and `references/manual-settings.md`. advisory four were firing on four CI workflows that publish nothing; every advisory rule is now scoped to workflow that runs npm publish.
-4. **uv release skill** — 8 rules (PyPI Trusted Publishing, `uv build --no-sources`, `--locked` syncs, attestation trap: uv uploads `*.publish.attestation` and creates none).
-5. **cargo release skill** — 8 rules. Phase 0 corrected plan: crates.io **has** Trusted Publishing (RFC 3691, 30-minute tokens, `rust-lang/crates-io-auth-action`). cargo cannot perform exchange - `cargo publish --help` on 1.99.0 has no token or OIDC flag - so token is injected through `CARGO_REGISTRY_TOKEN`, and where it is written is rule set.
-6. **`/rule-init` sees Python and Rust** — `pyproject`, `pythonBuildSystem`, `uvLock`, `cargoManifest`, `cargoLock`, with labels reader recognizes.
-7. **Plans** — npm 20/20 done, uv 20/20 done, cargo 19/19 done; `_mcp-host-integration-depth.md` planned at 0/26; `plan-of-plans.md` section 16 registers plans written after 2026-10-21 graph.
+1. **Shared workflow reader** - `src/core/guardrails/workflow/` (`_lines.js` 134 lines, `index.js` 100, ADR 053): entries, nested maps, `- ` items and block scalars by indentation, no YAML dependency. It returns `null` for tabs, anchor or merge key on `jobs:`, so rule passes on file it cannot follow instead of blocking release on parser limitation. `parseWorkflow` joined `GUARDRAIL_HELPERS` (ADR 081 contract change). 10 tests.
+2. **Fixture corpus** - 39 labeled snippets for release rules, each rule plus code it must judge, including ones that protect boundary: CI job that publishes nothing, token inside comment, GitLab pipeline, `cargo publish --dry-run`. Every rule id sits at precision 1.00 and recall 1.00.
+3. **npm release rules** - 8 rules and body cut from 321 to 164 lines, with `references/publish-workflow.md` and `references/manual-settings.md`. advisory four were firing on four CI workflows that publish nothing; every advisory rule is now scoped to workflow that runs npm publish.
+4. **uv release skill** - 8 rules (PyPI Trusted Publishing, `uv build --no-sources`, `--locked` syncs, attestation trap: uv uploads `*.publish.attestation` and creates none).
+5. **cargo release skill** - 8 rules. Phase 0 corrected plan: crates.io **has** Trusted Publishing (RFC 3691, 30-minute tokens, `rust-lang/crates-io-auth-action`). cargo cannot perform exchange - `cargo publish --help` on 1.99.0 has no token or OIDC flag - so token is injected through `CARGO_REGISTRY_TOKEN`, and where it is written is rule set.
+6. **`/rule-init` sees Python and Rust** - `pyproject`, `pythonBuildSystem`, `uvLock`, `cargoManifest`, `cargoLock`, with labels reader recognizes.
+7. **Plans** - npm 20/20 done, uv 20/20 done, cargo 19/19 done; `_mcp-host-integration-depth.md` planned at 0/26; `plan-of-plans.md` section 16 registers plans written after 2026-10-21 graph.
 
 ## Commits this session
 

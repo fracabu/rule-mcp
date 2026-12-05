@@ -1,4 +1,4 @@
-# Session handoff 65 — coverage gate red on ubuntu, WS0-T4 blocked
+# Session handoff 65 - coverage gate red on ubuntu, WS0-T4 blocked
 
 Branch: `main`
 Commit range: `60ed300e..2c758ddb`

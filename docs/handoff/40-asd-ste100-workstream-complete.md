@@ -1,17 +1,17 @@
 # 40: ASD-STE100 workstream complete (WS-G)
 
 - **Branch**: `rel/v0.1.0`
-- **Commit range**: `5c844053`..HEAD (plan → WS1–WS5 → ADR 195)
+- **Commit range**: `5c844053`..HEAD (plan → WS1-WS5 → ADR 195)
 - **Base**: `main` (merge base `325936e6`); Conventional Commit violations: 0
 - **Date**: 2026-10-31
 
 ## Done
 
-1. **WS1** — Shared STE100~80 profile in `src/core/directive` (`WRITING_DIRECTIVE` / `STE100_ANCHOR`).
-2. **WS2** — Wired into impersonation, personas, ADR/handoff writers, and related skill surfaces.
-3. **WS3** — Development-plan shape `WSn` / `WSn-Tx.y` + dual dependency graph; ADR 146 amended; scanner in `src/core/plans/_shape.js`.
-4. **WS4** — Gitignore matrix in retired plan; `src/core/ignore` + file-tree honors `.gitignore` via `git check-ignore`. Tokensave / census / security deferred or must-not.
-5. **WS5** — Census current; product ADR pending `docs/adr/230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md`; plan archived → [ADR 195](../adr/195-close-out-plan-asd-ste100.md).
+1. **WS1** - Shared STE100~80 profile in `src/core/directive` (`WRITING_DIRECTIVE` / `STE100_ANCHOR`).
+2. **WS2** - Wired into impersonation, personas, ADR/handoff writers, and related skill surfaces.
+3. **WS3** - Development-plan shape `WSn` / `WSn-Tx.y` + dual dependency graph; ADR 146 amended; scanner in `src/core/plans/_shape.js`.
+4. **WS4** - Gitignore matrix in retired plan; `src/core/ignore` + file-tree honors `.gitignore` via `git check-ignore`. Tokensave / census / security deferred or must-not.
+5. **WS5** - Census current; product ADR pending `docs/adr/230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md`; plan archived → [ADR 195](../adr/195-close-out-plan-asd-ste100.md).
 6. Golden shape fixture moved to `tests/fixtures/plans/development-shape-golden.md` (live plan file deleted by closeout).
 
 ## State

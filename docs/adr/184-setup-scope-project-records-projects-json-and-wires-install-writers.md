@@ -7,7 +7,7 @@
 
 ## Context
 
-Slice A (ADR 183) added project host writers and hosts[].written but left CLI --scope / projects.json unwired. Installer-scope step 8 items 5–6 need flag-driven project installs that write only into chosen trees and state store for refresh/uninstall walks.
+Slice A (ADR 183) added project host writers and hosts[].written but left CLI --scope / projects.json unwired. Installer-scope step 8 items 5-6 need flag-driven project installs that write only into chosen trees and state store for refresh/uninstall walks.
 
 ## Decision
 

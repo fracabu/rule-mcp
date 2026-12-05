@@ -1,4 +1,4 @@
-# 41: Scripts-layout ready — plan home in docs/plans
+# 41: Scripts-layout ready - plan home in docs/plans
 
 - **Branch**: `rel/v0.1.0`
 - **Commit range**: `a2201510`..HEAD (no new code this session; planning only)
@@ -14,7 +14,7 @@ This session planned **scripts-layout** (full monorepo) and fixed where durable 
 ### Decisions (locked)
 
 1. **Full monorepo now** on `rel/v0.1.0` (ADR 172). Do not create `refactor/packages-mcp-[removed]-workspace`.
-2. **Rename/replace** `docs/plans/_2026-10-01-scripts-mcp-layout.md` → `docs/plans/_scripts-mcp-layout.md` with executable WS0–WS7 body; update `plan-of-plans.md`.
+2. **Rename/replace** `docs/plans/_2026-10-01-scripts-mcp-layout.md` → `docs/plans/_scripts-mcp-layout.md` with executable WS0-WS7 body; update `plan-of-plans.md`.
 3. **Plan home**: host CreatePlan writes only to `~/.local/share/opencode/plans/` (session UI). Source of truth for this repo is `docs/plans/_*.md` registered in `plan-of-plans.md`. MCP cannot patch Cursor CreatePlan; ship MCP plan-writer that materializes `_*.md` + index rows, and instruct agents to use it (CreatePlan host file is not durable).
 4. Structural task already declared via `rule_tool_structural` (first write asks one confirmation).
 
@@ -34,7 +34,7 @@ This session planned **scripts-layout** (full monorepo) and fixed where durable 
 
 - **WS0** (HARD first): MCP plan-writer → `docs/plans/_<slug>.md` + `plan-of-plans` patch; AGENTS/CLAUDE instructions; TDD. Before any `git mv src`.
 - **Authoring**: write `_scripts-mcp-layout.md`, delete Oct-1 file, update index (may land with WS0 or as first docs commit).
-- **WS1–WS7**: layout contract tests → shared+mcp → docs package → relocate tests/case-studies → Docker/CI/pack sweep → ADR + census + handoff.
+- **WS1-WS7**: layout contract tests → shared+mcp → docs package → relocate tests/case-studies → Docker/CI/pack sweep → ADR + census + handoff.
 
 Host session plans (ephemeral, not source of truth):
 
@@ -44,7 +44,7 @@ Host session plans (ephemeral, not source of truth):
 ## State
 
 - Working tree clean at handoff start; branch ahead of `origin/rel/v0.1.0` (~108). Do not push.
-- Open single tracks also include `_decision-models.md` and skills catalog leaves — scripts-layout is chosen next track.
+- Open single tracks also include `_decision-models.md` and skills catalog leaves - scripts-layout is chosen next track.
 - Pending STE100 product ADR still under `docs/adr/_pending/` until trunk land.
 
 ### Resume Prompt
@@ -53,6 +53,6 @@ Host session plans (ephemeral, not source of truth):
 Resume work on rule-mcp from docs/handoff/41-scripts-layout-plan-home-ready.md on branch rel/v0.1.0.
 Run rule_tool_handon first; trust only claims that still hold.
 WS-G (ASD-STE100) is done → ADR 195.
-Next: scripts-layout. First step: author docs/plans/_scripts-mcp-layout.md (replace _2026-10-01-scripts-mcp-layout.md), update plan-of-plans, then WS0 MCP plan-writer (TDD) so durable plans land in docs/plans/_*.md — host CreatePlan under ~/.local/share/opencode/plans/ is not the source of truth. Then full monorepo WS1–WS7 on this branch.
+Next: scripts-layout. First step: author docs/plans/_scripts-mcp-layout.md (replace _2026-10-01-scripts-mcp-layout.md), update plan-of-plans, then WS0 MCP plan-writer (TDD) so durable plans land in docs/plans/_*.md - host CreatePlan under ~/.local/share/opencode/plans/ is not the source of truth. Then full monorepo WS1-WS7 on this branch.
 Every commit is type(scope): subject. Do not push.
 ```
