@@ -67,7 +67,7 @@ WS1-T1 is blocked, and it is the kind of block a timer does not clear. The revie
 ## WS4 TokenSave hardening, from issue #20
 
 - [ ] WS4-T1 Make the envelope honest. `parseToolEnvelope` returns `null` for any envelope without a text item and `callTool` reports that as `ok: true`, so `applyEdit` can answer `source: "tokensave"` for a write that never happened. Treat an absent text item and an `isError` envelope as unavailable, and let the filesystem fallback do the write.
-- [ ] WS4-T2 Replace `findTokensave`'s `execFileSync("command", …, { shell: "/bin/sh" })` with a platform-independent lookup, and resolve the `.cmd` shim the same way for every `callTool` call. The current probe reports "not installed" on a Windows box where `tokensave` is on `PATH`.
+- [ ] WS4-T2 Replace `findTokensave`'s `execFileSync("command", ..., { shell: "/bin/sh" })` with a platform-independent lookup, and resolve the `.cmd` shim the same way for every `callTool` call. The current probe reports "not installed" on a Windows box where `tokensave` is on `PATH`.
 - [ ] WS4-T3 Drop the TokenSave `config` path in `_deps.js` instead of optimising it. `readManifest` already reads the same `package.json` in one call, so four subprocess spawns buy nothing over one `readFileSync`.
 - [ ] WS4-T4 Move the blocking calls off the MCP handler paths only. `callToolSync` and the 120-second `syncIndex` block the event loop, and every tool call answers on that loop; the CLI paths that are synchronous today can stay synchronous.
 - [ ] WS4-T5 Replace `SUPPORTED_MAJOR = 7` with capability detection, and read the active branch from authoritative metadata instead of the newest `last_synced_at`.

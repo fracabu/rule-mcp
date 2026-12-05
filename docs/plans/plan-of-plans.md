@@ -20,30 +20,30 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 
 ## 1 - Snapshot (2026-11-05)
 
-| Group                           | Path                     | Status          | Open work                                                                           |
-| ------------------------------- | ------------------------ | --------------- | ----------------------------------------------------------------------------------- |
-| this index                      | `plan-of-plans.md`       | `in-progress`   | workstream ordering + owner merge gate                                              |
-| catalog orchestrator            | `skills/_skills-plan.md` | `in-progress`   | 3 release nodes done; remaining leaves per its stages                               |
-| host integration                | _(retired)_              | done → ADR 191  | 37/37; per-host tokens deferred (pending ADR close-host-…)                          |
-| launcher                        | _(retired)_              | done → ADR 192  | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-…)                         |
-| port / installer scope          | _(retired)_              | done → ADR 189  | file gone; HARD edge to host plan satisfied                                         |
-| export                          | _(retired)_              | done → ADR 190  | Steps 0-8 complete 2026-10-31; review/audit → ADR 193/203                           |
-| scripts layout                  | _(retired)_              | done → ADR 196  | WS0-WS7 closed 2026-11-01; product ADR pending land                                 |
-| decision models                 | _(retired)_              | done → ADR 200  | own graph                                                                           |
-| ASD-STE100 writing + plan shape | _(retired)_              | done → ADR 195  | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100…  |
-| plan-graph audit                | _(retired)_              | done → ADR 204  | history (ADR 162)                                                                   |
-| Pi integration and catalog debt | _(retired)_              | done → ADR 242  | WS1 installed-skill verification; WS2 catalog debt                                  |
-| OSS readiness and repo health   | _(retired)_              | done → ADR 208  | WS1 records four decisions; serialize ADR writes with the surface audit             |
-| tool and skill surface audit    | _(retired)_              | done → ADR 209  | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                  |
-| publication cutover             | _(retired)_              | done → ADR 243  | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover |
-| Deepseek audit runbook          | _(retired)_              | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                            |
-| Secrets guardrails              | _(retired)_              | done → ADR 203  | closeout recorded                                                                   |
+| Group                           | Path                     | Status          | Open work                                                                            |
+| ------------------------------- | ------------------------ | --------------- | ------------------------------------------------------------------------------------ |
+| this index                      | `plan-of-plans.md`       | `in-progress`   | workstream ordering + owner merge gate                                               |
+| catalog orchestrator            | `skills/_skills-plan.md` | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                |
+| host integration                | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                         |
+| launcher                        | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                        |
+| port / installer scope          | _(retired)_              | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                          |
+| export                          | _(retired)_              | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                           |
+| scripts layout                  | _(retired)_              | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                  |
+| decision models                 | _(retired)_              | done -> ADR 200 | own graph                                                                            |
+| ASD-STE100 writing + plan shape | _(retired)_              | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100... |
+| plan-graph audit                | _(retired)_              | done -> ADR 204 | history (ADR 162)                                                                    |
+| Pi integration and catalog debt | _(retired)_              | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                   |
+| OSS readiness and repo health   | _(retired)_              | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit              |
+| tool and skill surface audit    | _(retired)_              | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                   |
+| publication cutover             | _(retired)_              | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover  |
+| Deepseek audit runbook          | _(retired)_              | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                             |
+| Secrets guardrails              | _(retired)_              | done -> ADR 203 | closeout recorded                                                                    |
 
 Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 172; it is not re-executed. The remote `feat/*` refs carry no content this tree lacks.
-| Installer: remove the pnpm global link, fix the launcher deploy | _(retired)_ | done → ADR 207 | scaffold shape check |
-| Remove the minimal surface, clarify the depth step, gate the skill writes | _(retired)_ | done → ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes |
-| Collapse the area and persona command families | _(retired)_ | done → ADR 252 | WS1-T1..T7 open |
-| Engineering plan from the prompt corpus | _(retired)_ | done → ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3 |
+| Installer: remove the pnpm global link, fix the launcher deploy | _(retired)_ | done -> ADR 207 | scaffold shape check |
+| Remove the minimal surface, clarify the depth step, gate the skill writes | _(retired)_ | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes |
+| Collapse the area and persona command families | _(retired)_ | done -> ADR 252 | WS1-T1..T7 open |
+| Engineering plan from the prompt corpus | _(retired)_ | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3 |
 | Distribute through Homebrew and the Windows channels | `_package-manager-distribution.md` | `planned` | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2 |
 | GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout |
 | Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
@@ -77,21 +77,21 @@ Cross-branch kinds (`MERGE`, `REBASE`, `DIVERGENCE`, `SUPERSEDES`) are retired w
 ```
 main
 ├── plan-of-plans.md .................... this index (unprefixed)
-├── WS-A  host closeout ................. done → ADR 191 (HARD← ADR 189)
-├── WS-B  launcher Phase 4 .............. done → ADR 192
+├── WS-A  host closeout ................. done -> ADR 191 (HARD<- ADR 189)
+├── WS-B  launcher Phase 4 .............. done -> ADR 192
 ├── WS-C  skills catalog
 │   └── skills/_skills-plan.md ......... stages 0-10; 3 release nodes done
 ├── WS-D  single tracks and publication preparation
-│   ├── export ........................ done → ADR 190
-│   ├── scripts layout ................ done → ADR 196
-│   ├── decision models ............... done → ADR 200
-│   ├── Pi integration ................ done → ADR 242
-│   ├── OSS readiness ................. done → ADR 208
-│   ├── tool and skill surface audit .. done → ADR 209
-│   ├── publication cutover ........... done → ADR 243
+│   ├── export ........................ done -> ADR 190
+│   ├── scripts layout ................ done -> ADR 196
+│   ├── decision models ............... done -> ADR 200
+│   ├── Pi integration ................ done -> ADR 242
+│   ├── OSS readiness ................. done -> ADR 208
+│   ├── tool and skill surface audit .. done -> ADR 209
+│   ├── publication cutover ........... done -> ADR 243
 │   └── Deepseek prompts .............. retired 2026-11-06, file deleted
 ├── WS-G  ASD-STE100 writing + plan shape
-│   └── _asd-ste100.md ................. done → ADR 195
+│   └── _asd-ste100.md ................. done -> ADR 195
 ├── WS-E  superseded / historical ........ no execution
 └── WS-F  owner merge to main ........... human gate only
 ```
@@ -113,7 +113,7 @@ Execute one workstream at a time when it touches shared files (section 8). Other
 
 ### WS-A - Host integration closeout
 
-Plan: retired → [ADR 191](../adr/191-close-out-plan-mcp-host-integration-depth.md)
+Plan: retired -> [ADR 191](../adr/191-close-out-plan-mcp-host-integration-depth.md)
 
 - [x] Port plan closed (ADR 189); HARD edge satisfied.
 - [x] Phases 0-5 of the host plan (35/37 checkboxes).
@@ -122,7 +122,7 @@ Plan: retired → [ADR 191](../adr/191-close-out-plan-mcp-host-integration-depth
 
 ### WS-B - Launcher Phase 4
 
-Plan: retired → [ADR 192](../adr/192-close-out-plan-stable-launcher-outside-the-checkout.md)
+Plan: retired -> [ADR 192](../adr/192-close-out-plan-stable-launcher-outside-the-checkout.md)
 
 - [x] Phases 1-3: deploy-based copy, resolution order, skip recording (handoff 36).
 - [x] Phase 4: `setup --uninstall` removes `~/.rule-mcp/launcher/` then the shim; `docs/04-operations.md`; pending ADR `the-launcher-owns-a-copy-outside-the-checkout`.
@@ -133,7 +133,7 @@ Plan: retired → [ADR 192](../adr/192-close-out-plan-stable-launcher-outside-th
 Orchestrator: [`skills/_skills-plan.md`](skills/_skills-plan.md)
 
 - [x] Format contract on every skill node (ADR 146); Stage 7 id-mismatch finding owned by that test.
-- [x] Three release nodes done (`rule-process-npm/uv/cargo-release`); retired → [ADR 197](../adr/197-close-out-plan-rule-mcp-process-cargo-release.md), [ADR 198](../adr/198-close-out-plan-rule-mcp-process-npm-release.md), [ADR 199](../adr/199-close-out-plan-rule-mcp-process-uv-release.md).
+- [x] Three release nodes done (`rule-process-npm/uv/cargo-release`); retired -> [ADR 197](../adr/197-close-out-plan-rule-mcp-process-cargo-release.md), [ADR 198](../adr/198-close-out-plan-rule-mcp-process-npm-release.md), [ADR 199](../adr/199-close-out-plan-rule-mcp-process-uv-release.md).
 - [ ] Take the first node whose edges are closed in the current `_skills-plan` stage; one commit per stage; human gates as that file lists.
 - [ ] Exhaust stages 0-10 until every catalog node is `done` or `superseded`.
 
@@ -141,19 +141,19 @@ Orchestrator: [`skills/_skills-plan.md`](skills/_skills-plan.md)
 
 Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and surface plans can advance independently, but serialize their ADR and repository-document writes. The publication cutover cannot start until both close.
 
-- [x] export - Steps 0-8 complete; retired → [ADR 190](../adr/190-close-out-plan-export.md) (review ADR 193, audit ADR 194).
-- [x] scripts-layout - WS0-WS7 complete; retired → [ADR 196](../adr/196-close-out-plan-scripts-mcp-layout.md); product ADR pending `docs/adr/231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md`.
-- [x] decision models - DM-04 closed by its kill criterion: the harness and the registry ship, the Italian routing claim is dropped; retired → [ADR 200](../adr/200-close-out-plan-decision-models.md).
-- [x] [`_pi-integration-and-debt.md`](_pi-integration-and-debt.md) - WS1 installed-skill verification and WS2 catalog debt remain; retired → [ADR 242](../adr/242-close-out-plan-pi-integration-and-debt.md).
-- [x] [`_oss-readiness-and-repo-health.md`](_oss-readiness-and-repo-health.md) - registration is complete. WS1 records the four repository decisions; retired → [ADR 208](../adr/208-close-out-plan-oss-readiness-and-repo-health.md).
+- [x] export - Steps 0-8 complete; retired -> [ADR 190](../adr/190-close-out-plan-export.md) (review ADR 193, audit ADR 194).
+- [x] scripts-layout - WS0-WS7 complete; retired -> [ADR 196](../adr/196-close-out-plan-scripts-mcp-layout.md); product ADR pending `docs/adr/231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md`.
+- [x] decision models - DM-04 closed by its kill criterion: the harness and the registry ship, the Italian routing claim is dropped; retired -> [ADR 200](../adr/200-close-out-plan-decision-models.md).
+- [x] [`_pi-integration-and-debt.md`](_pi-integration-and-debt.md) - WS1 installed-skill verification and WS2 catalog debt remain; retired -> [ADR 242](../adr/242-close-out-plan-pi-integration-and-debt.md).
+- [x] [`_oss-readiness-and-repo-health.md`](_oss-readiness-and-repo-health.md) - registration is complete. WS1 records the four repository decisions; retired -> [ADR 208](../adr/208-close-out-plan-oss-readiness-and-repo-health.md).
 - [x] [`_tool-and-skill-surface-audit.md`](_tool-and-skill-surface-audit.md) - closed 2026-11-06: counts guarded by a test, catalog documents refreshed, proposed ADRs decided, orchestrator deduplicated.
-- [x] [`_publication-cutover.md`](_publication-cutover.md) - the history rewrite and the branch cutover landed 2026-11-06; the lint and coverage debt it records stays open; retired → [ADR 243](../adr/243-close-out-plan-publication-cutover.md).
+- [x] [`_publication-cutover.md`](_publication-cutover.md) - the history rewrite and the branch cutover landed 2026-11-06; the lint and coverage debt it records stays open; retired -> [ADR 243](../adr/243-close-out-plan-publication-cutover.md).
 - [x] [`_deepseek-prompts.md`](_deepseek-prompts.md) - retired 2026-11-06: every block served a workstream that closed (ADR 208, ADR 209); file deleted, the prompts stay in git history.
 - [x] Secret guardrails - WS1-WS3 complete; retired to [ADR 203](../adr/203-close-out-plan-secrets-guardrails.md).
-- [x] [`_installer-global-link-and-launcher-deploy.md`](_installer-global-link-and-launcher-deploy.md) - scaffold shape check; retired → [ADR 207](../adr/207-close-out-plan-installer-global-link-and-launcher-deploy.md).
-- [x] [`_install-surface-depth-skills.md`](_install-surface-depth-skills.md) - W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes; retired → [ADR 248](../adr/248-close-out-plan-install-surface-depth-skills.md).
-- [x] [`_command-surface-collapse.md`](_command-surface-collapse.md) - WS1-T1..T7 open; retired → [ADR 252](../adr/252-close-out-plan-command-surface-collapse.md).
-- [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired → [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
+- [x] [`_installer-global-link-and-launcher-deploy.md`](_installer-global-link-and-launcher-deploy.md) - scaffold shape check; retired -> [ADR 207](../adr/207-close-out-plan-installer-global-link-and-launcher-deploy.md).
+- [x] [`_install-surface-depth-skills.md`](_install-surface-depth-skills.md) - W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes; retired -> [ADR 248](../adr/248-close-out-plan-install-surface-depth-skills.md).
+- [x] [`_command-surface-collapse.md`](_command-surface-collapse.md) - WS1-T1..T7 open; retired -> [ADR 252](../adr/252-close-out-plan-command-surface-collapse.md).
+- [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired -> [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [ ] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2.
 - [ ] [`_github-backlog.md`](_github-backlog.md) - WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout.
 - [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
@@ -161,7 +161,7 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 
 ### WS-G - ASD-STE100 writing and AI plan shape
 
-Retired → [ADR 195](../adr/195-close-out-plan-asd-ste100.md). Product decision pending: `docs/adr/230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md`.
+Retired -> [ADR 195](../adr/195-close-out-plan-asd-ste100.md). Product decision pending: `docs/adr/230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md`.
 
 - [x] WS1 writing standard (STE100~80 profile + shared directive).
 - [x] WS2 generators + impersonation (ADR, handoff, review/audit, personas).
@@ -217,7 +217,7 @@ Kept so the fold and retirement remain auditable. Not a queue.
 ### Stage 7 - Format on every plan
 
 - [x] ADR 146 contract on catalog nodes.
-- [ ] Skills-plan test id sweep if any assertion still mismatches after the `_` rename (strip leading `_` then `rule-mcp-` → `rule-`).
+- [ ] Skills-plan test id sweep if any assertion still mismatches after the `_` rename (strip leading `_` then `rule-mcp-` -> `rule-`).
 
 ### Stage 8-10 - Catalog / installer / launcher
 
@@ -264,7 +264,7 @@ Shared files: `docs/plans/plan-of-plans.md` only. Generated documents belong to 
 ## 11 - Open notes and risks
 
 - **Underscore index rule.** Only this file is an unprefixed executable plan. A new plan under `docs/plans/` must start with `_` and be registered in section 1 and the matching workstream. The support-runbook exception was `_deepseek-prompts.md`, retired 2026-11-06; a new support runbook needs its own entry in section 1.
-- **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100…`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
+- **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100...`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
 - **Host plan almost done.** Do not reopen closed host phases; close the two open boxes or defer with an ADR.
 - **Launcher Phase 4 is the last launcher work.** Phases 1-3 already shipped (handoff 36); measurement chose `pnpm deploy --prod --legacy`, not `pnpm pack`.
 - **`main` diverged ~870 commits.** Merge is a review, not a cherry-pick.

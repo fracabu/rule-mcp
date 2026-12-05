@@ -116,7 +116,7 @@ touches git history does not need depth zero.
 ## Workstream D - Neighbor boundaries
 
 1. `rule-process` quick selection: add
-   `Need a changelog from the commits? → rule-process-changelog`.
+   `Need a changelog from the commits? -> rule-process-changelog`.
 2. `rule-platform-library`: replace the hand-write / changesets-default block
    with a pointer to this skill for the generated default, and one short note
    that changesets remain valid for multi-package version trains.

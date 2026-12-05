@@ -51,11 +51,11 @@ guardrails: [bundler-no-public-secret, bundler-dev-not-exposed, bundler-target-d
 ## Quick Selection Guide
 
 ```
-Need a build tool?                      → rule-toolchain-vite (default), rule-toolchain-rspack, or rule-toolchain-parcel
-Need linting + formatting?              → rule-toolchain-biome (fast, unified) or rule-toolchain-eslint (ESLint 10 + unicorn)
-Need a package manager?                 → rule-toolchain-pnpm
-Need monorepo orchestration?            → rule-toolchain-turborepo
-Need Git hooks?                         → rule-toolchain-husky
+Need a build tool?                      -> rule-toolchain-vite (default), rule-toolchain-rspack, or rule-toolchain-parcel
+Need linting + formatting?              -> rule-toolchain-biome (fast, unified) or rule-toolchain-eslint (ESLint 10 + unicorn)
+Need a package manager?                 -> rule-toolchain-pnpm
+Need monorepo orchestration?            -> rule-toolchain-turborepo
+Need Git hooks?                         -> rule-toolchain-husky
 ```
 
 ## Choosing a formatter and a linter: Prettier, Biome, ESLint, dprint, oxfmt

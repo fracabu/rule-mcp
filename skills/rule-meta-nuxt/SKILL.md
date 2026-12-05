@@ -30,30 +30,30 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 
 ```
 project/
-├── pages/                  ← File-based routing
+├── pages/                  <- File-based routing
 │   ├── index.vue
 │   ├── about.vue
 │   ├── blog/
 │   │   ├── index.vue
-│   │   └── [slug].vue      ← Dynamic route: /blog/hello-world
+│   │   └── [slug].vue      <- Dynamic route: /blog/hello-world
 │   └── dashboard/
 │       └── settings.vue
-├── layouts/                ← Page layouts
+├── layouts/                <- Page layouts
 │   ├── default.vue
 │   └── auth.vue
-├── components/             ← Auto-imported components
+├── components/             <- Auto-imported components
 │   ├── AppHeader.vue
 │   └── AppFooter.vue
-├── composables/            ← Auto-imported composables
+├── composables/            <- Auto-imported composables
 │   └── useAuth.js
-├── server/                 ← Nitro server engine
+├── server/                 <- Nitro server engine
 │   ├── api/
-│   │   └── hello.ts        ← /api/hello
+│   │   └── hello.ts        <- /api/hello
 │   └── middleware/
 │       └── auth.ts
-├── public/                 ← Static assets
+├── public/                 <- Static assets
 ├── nuxt.config.ts
-├── app.vue                 ← Root component
+├── app.vue                 <- Root component
 └── package.json
 ```
 
@@ -62,8 +62,8 @@ project/
 ### Routing
 
 ```vue
-<!-- pages/index.vue → / -->
-<!-- pages/blog/[slug].vue → /blog/hello-world -->
+<!-- pages/index.vue -> / -->
+<!-- pages/blog/[slug].vue -> /blog/hello-world -->
 
 <script setup>
 // Access route params

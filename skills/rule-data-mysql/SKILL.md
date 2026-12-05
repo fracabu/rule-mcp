@@ -272,9 +272,9 @@ ORDER BY o.total DESC
 LIMIT 100;
 
 -- Look for:
--- - Full table scan (type: ALL) → add index
--- - Using temporary → optimize GROUP BY/ORDER BY
--- - Using filesort → add composite index with sort column last
+-- - Full table scan (type: ALL) -> add index
+-- - Using temporary -> optimize GROUP BY/ORDER BY
+-- - Using filesort -> add composite index with sort column last
 ```
 
 ### Common Optimization Patterns

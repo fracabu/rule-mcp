@@ -31,13 +31,13 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 ```
 project/
 ├── app/
-│   ├── root.jsx               ← Root layout (html, head, body)
+│   ├── root.jsx               <- Root layout (html, head, body)
 │   ├── routes/
-│   │   ├── _index.jsx          ← Home page
-│   │   ├── _layout.jsx         ← Layout with outlet for children
+│   │   ├── _index.jsx          <- Home page
+│   │   ├── _layout.jsx         <- Layout with outlet for children
 │   │   ├── about.jsx
 │   │   ├── blog.jsx
-│   │   ├── blog.$slug.jsx      ← Dynamic route: /blog/hello-world
+│   │   ├── blog.$slug.jsx      <- Dynamic route: /blog/hello-world
 │   │   ├── dashboard._layout.jsx
 │   │   └── dashboard.settings.jsx
 │   └── styles/
@@ -203,8 +203,8 @@ export async function loader({ request }) {
 │  rule-meta-remix - Remix / React Router (React Meta-framework)                   |
 │                                                                                  │
 │  Routing:   app/routes/, nested with _layout.jsx                                 │
-│  Data:      loader() → useLoaderData()                                           │
-│  Mutations: action() → useActionData()                                           │
+│  Data:      loader() -> useLoaderData()                                           │
+│  Mutations: action() -> useActionData()                                           │
 │  Forms:     <Form method="post"> - works without JS                              │
 │  Sessions:  createCookieSessionStorage + cookie                                  │
 │  Deploy:    Node, Cloudflare Workers, Vercel, Netlify                            │

@@ -1,13 +1,13 @@
 # 44: Plan audit closed, rule-process-ai at 21 of 23
 
 - **Branch**: `rel/v0.1.0`
-- **Commit range**: `0a70bacd`..HEAD (reference audit F1-F3 → WS-C node → advisory rules → Phase 4)
+- **Commit range**: `0a70bacd`..HEAD (reference audit F1-F3 -> WS-C node -> advisory rules -> Phase 4)
 - **Base**: `main` (merge base `325936e6`); Conventional Commit violations: 0; merge commits: 2
 - **Date**: 2026-11-03
 
 ## Done
 
-1. **Reference audit closed** - F1, F2 and F3 are marked resolved in `docs/plans/_plan-of-plans-reference.md` with evidence that closed them: 92 plans carry `## Dependency graph`, Stage 3 split reads `3.1 < 3.2` in test, and both toolchain plans run in Stage 4. Open boxes in that file: 8 → 5.
+1. **Reference audit closed** - F1, F2 and F3 are marked resolved in `docs/plans/_plan-of-plans-reference.md` with evidence that closed them: 92 plans carry `## Dependency graph`, Stage 3 split reads `3.1 < 3.2` in test, and both toolchain plans run in Stage 4. Open boxes in that file: 8 -> 5.
 2. **WS-C opened** - first node with closed edges is `rule-process-ai`, and its Phase 0, Phase 1 and Phase 3 are complete. node sits at 21/23.
 3. **reduction signal** - `SKILL.md` names four phrase families, lowercase substring rule and English-only limit. `SCOPE_CHALLENGES` (its own fixture, because `routing-corpus.mjs` is at its ratchet) pins one prompt per family, and suite asserts both signal and route.
 4. **Spelling map completed** - `-ogue` narrowed to `catal|dial|anal` so `monologue`, `epilogue`, `prologue` and `travelogue` stay; medical family, `-lled`/`-lling` family and single words (`sceptre`, `manoeuvre`, `tyre`, `jewellery`, `sulphur`, `mediaeval`,...) added. Tests T3.6-T3.9 were red first.

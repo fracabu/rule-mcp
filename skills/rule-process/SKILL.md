@@ -45,15 +45,15 @@ frameworks: [all]
 ## Quick Selection Guide
 
 ```
-Need to record a decision?              → rule-process-adr
-Need a development methodology?         → rule-process-bmad
-Need PR/MR review guidance?             → rule-process-code-review
-Need shorter answers without losing facts? → rule_tool_compress
-Need to close/resume a session?         → rule_tool_handoff
-Need to publish an npm package safely?  → rule-process-npm-release
-Need to publish a Python package safely? → rule-process-uv-release
-Need to publish a Rust crate safely?     → rule-process-cargo-release
-Need to keep a change minimal, or write English prose? → rule-process-ai
+Need to record a decision?              -> rule-process-adr
+Need a development methodology?         -> rule-process-bmad
+Need PR/MR review guidance?             -> rule-process-code-review
+Need shorter answers without losing facts? -> rule_tool_compress
+Need to close/resume a session?         -> rule_tool_handoff
+Need to publish an npm package safely?  -> rule-process-npm-release
+Need to publish a Python package safely? -> rule-process-uv-release
+Need to publish a Rust crate safely?     -> rule-process-cargo-release
+Need to keep a change minimal, or write English prose? -> rule-process-ai
 ```
 
 ## See also

@@ -27,12 +27,12 @@ a store-and-signals architecture to **SolidJS** (fine-grained reactivity).
 ```
 src/
 ├── index.html
-├── index.jsx                         ← Entry point (render)
+├── index.jsx                         <- Entry point (render)
 ├── components/
 │   ├── TodoList/
-│   │   ├── index.js                  ← Barrel
-│   │   ├── _TodoList.jsx             ← Component (PascalCase + _ prefix)
-│   │   ├── _TodoList.css             ← External CSS
+│   │   ├── index.js                  <- Barrel
+│   │   ├── _TodoList.jsx             <- Component (PascalCase + _ prefix)
+│   │   ├── _TodoList.css             <- External CSS
 │   │   └── __tests__/
 │   └── TodoItem/
 │       ├── index.js
@@ -188,7 +188,7 @@ All rule-mcp projects include standard config files. See [`rule-styleguide`](../
 Use `rule_tool_styleguide mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
 `.gitignore`, `.eslintrc.json`, `tsconfig.json`, `jsconfig.json`.
 
-Iterate: `generate → rule_tool_check → fix → rule_tool_check → all pass`.
+Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 
 ---
 

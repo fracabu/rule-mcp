@@ -71,7 +71,7 @@ It replaces ESLint + Prettier with a single, fast binary - written in Rust.
 pnpm remove eslint prettier eslint-config-*
 pnpm add -D @biomejs/biome
 pnpm biome migrate
-# Follow prompts to convert .eslintrc + .prettierrc → biome.json
+# Follow prompts to convert .eslintrc + .prettierrc -> biome.json
 ```
 
 ## CLI Commands

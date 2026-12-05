@@ -225,14 +225,14 @@ A month or week calendar **is tabular data**: it represents days (columns) x wee
     <tr>
       <th scope="col" abbr="Monday">M</th>
       <th scope="col" abbr="Tuesday">T</th>
-      <!-- … -->
+      <!-- ... -->
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><span>1</span></td>
       <td><span>2</span></td>
-      <!-- … -->
+      <!-- ... -->
     </tr>
   </tbody>
 </table>

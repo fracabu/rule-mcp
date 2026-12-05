@@ -29,7 +29,7 @@ claim about transports.
 3. **Dead code**: removed unused `annotateTokensave`, `_resetForTests`.
 4. **Diagnostics**: `doctor` now reports `version`, and live surface
    (tools/resources/prompts/skills counts) via best-effort probe;
-   `daemon start` rotates log past 5 MB (`daemon.log → daemon.log.1`).
+   `daemon start` rotates log past 5 MB (`daemon.log -> daemon.log.1`).
 5. **Transports**: verified SDK-based Streamable HTTP transport
    (`serve --transport http`, spec 2025-06-18, bearer + session) with its
    existing `test/http.test.mjs` coverage and aligned stale `daemon.test`

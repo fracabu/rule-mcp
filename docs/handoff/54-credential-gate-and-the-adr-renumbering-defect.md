@@ -21,7 +21,7 @@ Betterleaks was absent, so pre-commit gate scanned nothing.
 
 It now sits at `~/.local/bin/betterleaks`, version `2.0.0-rc.7`.
 
-`darwin_arm64` asset was checked against release `checksums.txt`. same file lists `linux_x64` with digest `230ef42d…`, which equals pin in `.github/workflows/ci.yml`. So pin matches upstream.
+`darwin_arm64` asset was checked against release `checksums.txt`. same file lists `linux_x64` with digest `230ef42d...`, which equals pin in `.github/workflows/ci.yml`. So pin matches upstream.
 
 `rule-mcp secrets` answers `no credentials found` and exits 0. Every commit of this session printed that line.
 

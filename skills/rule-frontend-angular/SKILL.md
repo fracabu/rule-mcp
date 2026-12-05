@@ -29,13 +29,13 @@ a store-and-signals architecture to **Angular standalone components**.
 ```
 src/
 ├── index.html
-├── main.ts                          ← bootstrapApplication
+├── main.ts                          <- bootstrapApplication
 ├── components/
 │   ├── TodoList/
-│   │   ├── index.ts                 ← Barrel
-│   │   ├── _TodoList.component.ts   ← Component (PascalCase + _ prefix)
-│   │   ├── _TodoList.component.css  ← External CSS
-│   │   ├── _TodoList.consts.ts      ← Constants
+│   │   ├── index.ts                 <- Barrel
+│   │   ├── _TodoList.component.ts   <- Component (PascalCase + _ prefix)
+│   │   ├── _TodoList.component.css  <- External CSS
+│   │   ├── _TodoList.consts.ts      <- Constants
 │   │   └── __tests__/
 │   │       └── _TodoList.component.spec.ts
 │   └── TodoItem/

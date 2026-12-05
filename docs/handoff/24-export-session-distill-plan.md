@@ -23,7 +23,7 @@ export track.
 
 | Topic             | Choice                                                                                                                             |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Pipeline          | scan sessions (CWD) → merge MCP telemetry → emit `.flight` → optional cleanup                                                      |
+| Pipeline          | scan sessions (CWD) -> merge MCP telemetry -> emit `.flight` -> optional cleanup                                                   |
 | Cache             | export-owned **decision-cache** + tool-cache promote where safe                                                                    |
 | Agents v1         | pi / claude / codex / opencode only; others deferred with registry `reason`                                                        |
 | Cleanup           | hard delete after confirm; keep newest N ∪ current; env `RULE_MCP_EXPORT_KEEP_SESSIONS` default 5                                  |

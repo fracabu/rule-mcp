@@ -16,7 +16,7 @@ When creating custom complex widgets, include a comment block explaining the acc
 - What is the fallback for non-JS environments?
 
 ```tsx
-// Focus order: trigger → modal title → confirm → cancel → close
+// Focus order: trigger -> modal title -> confirm -> cancel -> close
 // Escape closes. aria-modal="true" backgrounds inert.
 // Fallback: <noscript> links to non-JS version.
 ```

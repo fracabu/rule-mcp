@@ -96,17 +96,17 @@ conventions.
 ## Quick Selection Guide
 
 ```
-Need SPA with React?                    → rule-frontend-react
-Need SPA with Vue?                      → rule-frontend-vue
-Need enterprise Angular?                → rule-frontend-angular
-Need lightweight Svelte?                → rule-frontend-svelte
-Need fine-grained reactivity?           → rule-frontend-solidjs
-Need static + islands?                  → rule-meta-astro
-Need pure vanilla (no framework)?       → rule-styleguide-javascript
-UI freezes on heavy JS?                 → rule-frontend-workers
-Need full-stack React (Next.js)?        → rule-meta-next
-Need full-stack Vue (Nuxt)?             → rule-meta-nuxt
-Need nested routing (Remix)?            → rule-meta-remix
+Need SPA with React?                    -> rule-frontend-react
+Need SPA with Vue?                      -> rule-frontend-vue
+Need enterprise Angular?                -> rule-frontend-angular
+Need lightweight Svelte?                -> rule-frontend-svelte
+Need fine-grained reactivity?           -> rule-frontend-solidjs
+Need static + islands?                  -> rule-meta-astro
+Need pure vanilla (no framework)?       -> rule-styleguide-javascript
+UI freezes on heavy JS?                 -> rule-frontend-workers
+Need full-stack React (Next.js)?        -> rule-meta-next
+Need full-stack Vue (Nuxt)?             -> rule-meta-nuxt
+Need nested routing (Remix)?            -> rule-meta-remix
 ```
 
 ## See also

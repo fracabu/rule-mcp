@@ -58,7 +58,7 @@ installed anywhere, and the string is a leftover from the pre-rename project. Tw
 consequences, both measurable:
 
 1. A project that depends on `rule-mcp` is **not detected** as an agents
-   project, so `agents → rule-ai` never fires for the one project that obviously
+   project, so `agents -> rule-ai` never fires for the one project that obviously
    should.
 2. The router and the dispatcher describe the area in terms of a dependency a
    reader cannot install.

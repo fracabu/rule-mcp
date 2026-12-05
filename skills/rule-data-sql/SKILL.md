@@ -260,7 +260,7 @@ CREATE TABLE {table}_closure (
 ```
 1NF: Atomic columns; use arrays/JSON only for an intentional flexible-attribute boundary
 2NF: No partial dependencies (composite keys)
-3NF: No transitive dependencies (non-key → non-key)
+3NF: No transitive dependencies (non-key -> non-key)
 
 - OLTP: 3NF by default; avoid EAV and repeating groups
 - OLAP: Star/snowflake schema; denormalize for measured read performance

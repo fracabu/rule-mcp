@@ -13,7 +13,7 @@ Scope: **every skill plan in this tree**, which since 2026-10-25 is one branch
 (`rel/v0.1.0`). The `feat/*` branches this file was written on are remote
 history and their content is here (ADR 172); a plan that lands later lands here
 too, and this file is its ordering authority. Non-skill tracks (host, launcher,
-export, …) are ordered only by `plan-of-plans.md`.
+export, ...) are ordered only by `plan-of-plans.md`.
 
 Decisions recorded: ADR 166 (this model), ADR 146 (the plan format contract),
 ADR 172 (one branch, and this file as the level-1 orchestrator of it).

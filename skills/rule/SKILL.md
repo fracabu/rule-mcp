@@ -40,19 +40,19 @@ frameworks: [all]
 
 ```text
 Prompt
-  ├─ unsure / broad / multi-domain      → rule-mcp + rule_tool_search
-  ├─ architecture / SDD / plan          → rule-process-adr
-  ├─ UI / component / page              → rule-frontend + framework skill + rule-styleguide
-  ├─ meta-framework                     → rule-meta-* + base framework skill
-  ├─ AI / agent / LLM application       → rule-ai + focused AI skill
-  ├─ backend / REST / GraphQL / security → rule-backend + framework/security/API skill
-  ├─ database / persistence             → rule-data + database skill
-  ├─ Docker / CI / tests / observability / release → rule-devops + focused DevOps skill
-  ├─ web / desktop / library / mobile   → rule-platform + platform skill
-  ├─ docs / ADR / review / handoff / workflow → rule-process + process tool
-  ├─ lint/build/package config          → rule-toolchain + focused toolchain skill
-  ├─ commit / push / git discipline     → rule-styleguide-git
-  └─ concrete component/test template   → the rule://templates resource
+  ├─ unsure / broad / multi-domain      -> rule-mcp + rule_tool_search
+  ├─ architecture / SDD / plan          -> rule-process-adr
+  ├─ UI / component / page              -> rule-frontend + framework skill + rule-styleguide
+  ├─ meta-framework                     -> rule-meta-* + base framework skill
+  ├─ AI / agent / LLM application       -> rule-ai + focused AI skill
+  ├─ backend / REST / GraphQL / security -> rule-backend + framework/security/API skill
+  ├─ database / persistence             -> rule-data + database skill
+  ├─ Docker / CI / tests / observability / release -> rule-devops + focused DevOps skill
+  ├─ web / desktop / library / mobile   -> rule-platform + platform skill
+  ├─ docs / ADR / review / handoff / workflow -> rule-process + process tool
+  ├─ lint/build/package config          -> rule-toolchain + focused toolchain skill
+  ├─ commit / push / git discipline     -> rule-styleguide-git
+  └─ concrete component/test template   -> the rule://templates resource
 ```
 
 ## MCP tools

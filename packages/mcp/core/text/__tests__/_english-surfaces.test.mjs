@@ -23,8 +23,8 @@ test("the rule-process-ai skill exists and is routed", async () => {
 test("the skill's wordlist matches the fingerprint dictionary exactly (no drift)", () => {
   // The spelling table lives in the reference the merged skill owns.
   const skillText = readFileSync("skills/rule-process-ai/references/english.md", "utf8");
-  const pairs = [...skillText.matchAll(/^- ([a-z]+) → ([a-z]+)$/gim)].map((m) => [m[1].toLowerCase(), m[2].toLowerCase()]);
-  assert.ok(pairs.length >= 4, "the skill advertises the key UK→US pairs");
+  const pairs = [...skillText.matchAll(/^- ([a-z]+) -> ([a-z]+)$/gim)].map((m) => [m[1].toLowerCase(), m[2].toLowerCase()]);
+  assert.ok(pairs.length >= 4, "the skill advertises the key UK->US pairs");
 
   for (const [uk, us] of pairs) {
     const { british } = findFingerprints(`the word ${uk} here`);

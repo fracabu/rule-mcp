@@ -8,7 +8,7 @@
 
 The working tree is clean at `a2262358`. `origin/main` sits at `16a1466f`, the handoff commit an unexplained push moved there at 09:52. Local `main` is 8 commits ahead, and nothing from this session is pushed. No tag exists.
 
-The live documentation site still serves the pre-brand build: its title reads `RuleMCP · rule-mcp` and it loads no logo. The 8 local commits carry the new site, so the next push to `main` republishes it. Publishing the site needs no release tag.
+The live documentation site still serves the pre-brand build: its title reads `RuleMCP - rule-mcp` and it loads no logo. The 8 local commits carry the new site, so the next push to `main` republishes it. Publishing the site needs no release tag.
 
 `~/.rule-mcp/config` was empty at the last check, so `env.json` and `install.json` are still missing. The MCP servers keep working, because each agent holds its own values.
 

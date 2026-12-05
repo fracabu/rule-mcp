@@ -79,7 +79,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      httpOnly: true, // JS cannot read it → blunts XSS exfiltration
+      httpOnly: true, // JS cannot read it -> blunts XSS exfiltration
       secure: true, // HTTPS only
       sameSite: "lax", // Mitigates CSRF on top-level navigations
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
@@ -560,12 +560,12 @@ fetch("/api/data", {
 ### The Common Production Architecture (Hybrid)
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│  Server-rendered web app  →  Server-side sessions       │
-│  SPA / mobile             →  JWTs (HttpOnly cookies)    │
-│  Social sign-in           →  OIDC layered on top        │
-│  Phishing-resistant 2FA   →  Passkeys (opt-in)          │
-└─────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  Server-rendered web app  ->  Server-side sessions       │
+│  SPA / mobile             ->  JWTs (HttpOnly cookies)    │
+│  Social sign-in           ->  OIDC layered on top        │
+│  Phishing-resistant 2FA   ->  Passkeys (opt-in)          │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -639,11 +639,11 @@ These only surface in the browser - session replay captures them, error logs don
 │   Transport:  Cookies  vs  Authorization header                       │
 │                                                                       │
 │  Decision by archetype:                                               │
-│   Monolith     → Server-side sessions + HttpOnly cookies              │
-│   SPA/API      → JWTs with refresh rotation, HttpOnly cookies         │
-│   Social/SSO   → OAuth 2.1 + OIDC                                     │
-│   Not-product  → Managed provider (Auth0/Clerk/Supabase)              │
-│   High-sec     → Any base + passkeys (opt-in, with recovery)          │
+│   Monolith     -> Server-side sessions + HttpOnly cookies              │
+│   SPA/API      -> JWTs with refresh rotation, HttpOnly cookies         │
+│   Social/SSO   -> OAuth 2.1 + OIDC                                     │
+│   Not-product  -> Managed provider (Auth0/Clerk/Supabase)              │
+│   High-sec     -> Any base + passkeys (opt-in, with recovery)          │
 │                                                                       │
 │  Golden rules:                                                        │
 │   ✅ Tokens in HttpOnly cookies - NEVER localStorage                  │

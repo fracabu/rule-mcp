@@ -29,13 +29,13 @@ to **React 18+ functional components with hooks**.
 ```
 src/
 ├── index.html
-├── index.jsx                        ← Entry point
+├── index.jsx                        <- Entry point
 ├── components/
 │   ├── TodoList/
-│   │   ├── index.js                 ← Barrel
-│   │   ├── _TodoList.jsx            ← Component (PascalCase + _ prefix)
-│   │   ├── _TodoList.css            ← External CSS (co-located)
-│   │   ├── _TodoList.consts.js      ← Constants (optional)
+│   │   ├── index.js                 <- Barrel
+│   │   ├── _TodoList.jsx            <- Component (PascalCase + _ prefix)
+│   │   ├── _TodoList.css            <- External CSS (co-located)
+│   │   ├── _TodoList.consts.js      <- Constants (optional)
 │   │   └── __tests__/
 │   │       └── _TodoList.test.jsx
 │   └── TodoItem/
@@ -239,7 +239,7 @@ All rule-mcp projects include standard config files. See [`rule-styleguide`](../
 Use `rule_tool_styleguide mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
 `.gitignore`, `.eslintrc.json`, `tsconfig.json`, `jsconfig.json`.
 
-Iterate: `generate → rule_tool_check → fix → rule_tool_check → all pass`.
+Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 
 ---
 
@@ -320,9 +320,9 @@ Rule: _If state values depend on each other or must always stay consistent, pref
 `useTransition` improves **render responsiveness** (expensive UI work). Debounce reduces **frequency** (network calls, analytics, autosave).
 
 ```txt
-UI freezing while rendering big local list → useTransition
-API called on every keystroke → debounce
-Both happening → debounce request + transition for rendering results
+UI freezing while rendering big local list -> useTransition
+API called on every keystroke -> debounce
+Both happening -> debounce request + transition for rendering results
 ```
 
 Rule: _`useTransition` improves render responsiveness. Debounce reduces frequency._

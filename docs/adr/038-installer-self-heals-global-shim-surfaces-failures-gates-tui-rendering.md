@@ -12,11 +12,11 @@ result of `command -v rule-mcp` without verifying binary could
 launch. That trust broke in real scenario:
 
 1. `pnpm link --global .` had created cmd-shim that pins repo's absolute
-   path (`# cmd-shim-target=…/rule/bin/rule-mcp.js`).
-2. repo moved from `…/Projects/pixu1980/rule` to
-   `…/Projects/pixu1980/ai/rule`. shim stayed on `PATH` but crashed
-   on launch (`Error: Cannot find module …`).
-3. `run_cli install --agent pi … --json >/dev/null 2>&1` swallowed both streams,
+   path (`# cmd-shim-target=.../rule/bin/rule-mcp.js`).
+2. repo moved from `.../Projects/pixu1980/rule` to
+   `.../Projects/pixu1980/ai/rule`. shim stayed on `PATH` but crashed
+   on launch (`Error: Cannot find module ...`).
+3. `run_cli install --agent pi ... --json >/dev/null 2>&1` swallowed both streams,
    so failure looked exactly like successful-but-skipped install. pi
    entry was never written to `~/.pi/agent/mcp.json`, and re-running
    `./scripts/install.sh` never repaired anything because relink only happened
@@ -31,7 +31,7 @@ Separately, terminal experience was poor: colors and box-drawing were
 emitted even when output was piped (CI/`curl | bash` garbage); PowerShell
 TUI's `Enter { break }` inside `switch` only exits the **switch**, so selection
 never confirmed (infinite re-render); and bash TUI's cursor helpers ended
-with `[[ … ]] && …`, which returns non-zero at list boundaries and killed the
+with `[[ ... ]] && ...`, which returns non-zero at list boundaries and killed the
 script under `set -euo pipefail`.
 
 ## Decision

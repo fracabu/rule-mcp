@@ -177,13 +177,13 @@ Anything else throws `DataCloneError`.
 Send a tagged envelope, never a raw value:
 
 ```js
-// main → worker
+// main -> worker
 { id: 17, task: "parseCsv", payload: { text } }
 
-// worker → main (success)
+// worker -> main (success)
 { id: 17, ok: true, result: [...] }
 
-// worker → main (failure)
+// worker -> main (failure)
 { id: 17, ok: false, error: { name: "TypeError", message: "...", stack: "..." } }
 ```
 
@@ -516,23 +516,23 @@ rewrite them. Options, in order of preference:
 ## Quick reference
 
 ```
-┌───────────────────────────────────────────────────────────────┐
-│  Waiting (network, IDB)      → async/await, no worker         │
-│  Computing + needs DOM       → chunk + scheduler.yield()      │
-│  Computing, no DOM           → worker pool                    │
-│  Canvas / WebGL              → OffscreenCanvas in a worker    │
-│  Shared across tabs          → SharedWorker / BroadcastChannel│
-│  Third-party tags            → server-side, else Partytown    │
-│                                                               │
-│  Create:   new Worker(new URL("./w.js", import.meta.url),     │
-│                       { type: "module" })                     │
-│  Pool:     min(cap, hardwareConcurrency - 1)                  │
-│  Envelope: { id, task, payload } / { id, ok, result|error }   │
-│  Big data: transfer ArrayBuffer, never copy                   │
-│  Shared:   SharedArrayBuffer + COOP/COEP + crossOriginIsolated│
-│  Budget:   task < 50ms, INP < 200ms, blockingDuration < 50ms  │
-│  Verify:   long-animation-frame + web-vitals in the field     │
-└───────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────┐
+│  Waiting (network, IDB)      -> async/await, no worker         │
+│  Computing + needs DOM       -> chunk + scheduler.yield()      │
+│  Computing, no DOM           -> worker pool                    │
+│  Canvas / WebGL              -> OffscreenCanvas in a worker    │
+│  Shared across tabs          -> SharedWorker / BroadcastChannel│
+│  Third-party tags            -> server-side, else Partytown    │
+│                                                                │
+│  Create:   new Worker(new URL("./w.js", import.meta.url),      │
+│                       { type: "module" })                      │
+│  Pool:     min(cap, hardwareConcurrency - 1)                   │
+│  Envelope: { id, task, payload } / { id, ok, result|error }    │
+│  Big data: transfer ArrayBuffer, never copy                    │
+│  Shared:   SharedArrayBuffer + COOP/COEP + crossOriginIsolated │
+│  Budget:   task < 50ms, INP < 200ms, blockingDuration < 50ms   │
+│  Verify:   long-animation-frame + web-vitals in the field      │
+└────────────────────────────────────────────────────────────────┘
 ```
 
 ## Checklist

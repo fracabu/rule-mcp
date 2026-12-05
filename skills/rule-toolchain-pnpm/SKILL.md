@@ -185,7 +185,7 @@ steps:
 ## Migration from npm/yarn
 
 ```bash
-# npm → pnpm
+# npm -> pnpm
 npm install -g pnpm
 pnpm import           # Generate pnpm-lock.yaml from package-lock.json / yarn.lock
 

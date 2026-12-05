@@ -122,7 +122,7 @@ SELECT * FROM read_csv_auto('data/logs.csv');
 -- JSON with schema auto-detection
 SELECT * FROM read_json_auto('data/events.json');
 
--- Parquet → CSV conversion
+-- Parquet -> CSV conversion
 COPY (SELECT * FROM 'input.parquet') TO 'output.csv' (HEADER, DELIMITER ',');
 ```
 

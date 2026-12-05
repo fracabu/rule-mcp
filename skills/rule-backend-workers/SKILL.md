@@ -404,12 +404,12 @@ piscina
 │  Cluster:     Fork processes, share socket, scale I/O                     │
 │                                                                           │
 │  Decision:                                                                │
-│   I/O-bound    → async/await (already fast)                               │
-│   CPU-bound    → worker_threads + piscina pool                            │
-│   Core-satur.  → cluster or container replicas                            │
-│   Pool tuning  → UV_THREADPOOL_SIZE (I/O only, never CPU)                 │
+│   I/O-bound    -> async/await (already fast)                               │
+│   CPU-bound    -> worker_threads + piscina pool                            │
+│   Core-satur.  -> cluster or container replicas                            │
+│   Pool tuning  -> UV_THREADPOOL_SIZE (I/O only, never CPU)                 │
 │                                                                           │
-│  Detect:  monitorEventLoopDelay → high p99 = loop saturated               │
+│  Detect:  monitorEventLoopDelay -> high p99 = loop saturated               │
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 

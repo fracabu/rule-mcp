@@ -113,17 +113,17 @@ process.on("SIGINT", shutdown);
 ```
 project/
 ├── src/
-│   ├── index.js             ← Entry point (server bootstrap)
-│   ├── app.js               ← App factory (middleware, routes)
-│   ├── routes/              ← Route definitions
-│   │   ├── index.js         ← Barrel
+│   ├── index.js             <- Entry point (server bootstrap)
+│   ├── app.js               <- App factory (middleware, routes)
+│   ├── routes/              <- Route definitions
+│   │   ├── index.js         <- Barrel
 │   │   ├── auth.routes.js
 │   │   └── users.routes.js
-│   ├── handlers/            ← Request handlers
-│   ├── services/            ← Business logic
-│   ├── repositories/        ← Data access
-│   ├── middleware/           ← Express/Fastify middleware
-│   ├── validators/          ← Input validation schemas
+│   ├── handlers/            <- Request handlers
+│   ├── services/            <- Business logic
+│   ├── repositories/        <- Data access
+│   ├── middleware/           <- Express/Fastify middleware
+│   ├── validators/          <- Input validation schemas
 │   └── __tests__/
 ├── db/
 │   ├── migrations/
@@ -137,7 +137,7 @@ project/
 ## Layered Architecture
 
 ```
-routes → handlers → services → repositories
+routes -> handlers -> services -> repositories
 ```
 
 - **Routes**: define endpoints, wire middleware

@@ -30,10 +30,10 @@ guardrails: [env-gitignore, secret-detection]
 ## Quick Selection Guide
 
 ```
-Need container setup?                   → rule-devops-docker
-Need a preview app per merge request?   → rule-devops-deploy-preview
-Need production telemetry or SLOs?      → rule-devops-observability
-Need test configuration?                → rule-devops-testing
+Need container setup?                   -> rule-devops-docker
+Need a preview app per merge request?   -> rule-devops-deploy-preview
+Need production telemetry or SLOs?      -> rule-devops-observability
+Need test configuration?                -> rule-devops-testing
 ```
 
 ## See also

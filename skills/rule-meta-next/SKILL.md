@@ -31,23 +31,23 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 project/
 ├── src/
 │   ├── app/
-│   │   ├── layout.js          ← Root layout (required)
-│   │   ├── page.js            ← Home page
-│   │   ├── loading.js         ← Loading UI (Suspense boundary)
-│   │   ├── error.js           ← Error UI (Error boundary)
-│   │   ├── not-found.js       ← 404 UI
+│   │   ├── layout.js          <- Root layout (required)
+│   │   ├── page.js            <- Home page
+│   │   ├── loading.js         <- Loading UI (Suspense boundary)
+│   │   ├── error.js           <- Error UI (Error boundary)
+│   │   ├── not-found.js       <- 404 UI
 │   │   ├── about/
 │   │   │   └── page.js
 │   │   ├── blog/
-│   │   │   ├── layout.js      ← Blog section layout
-│   │   │   ├── page.js        ← Blog list
+│   │   │   ├── layout.js      <- Blog section layout
+│   │   │   ├── page.js        <- Blog list
 │   │   │   └── [slug]/
-│   │   │       └── page.js    ← Dynamic route: /blog/hello-world
+│   │   │       └── page.js    <- Dynamic route: /blog/hello-world
 │   │   └── api/
 │   │       └── hello/
-│   │           └── route.js   ← API route: /api/hello
-│   ├── components/            ← Shared UI components
-│   ├── lib/                   ← Pure business logic, data fetching
+│   │           └── route.js   <- API route: /api/hello
+│   ├── components/            <- Shared UI components
+│   ├── lib/                   <- Pure business logic, data fetching
 │   └── __tests__/
 ├── public/
 │   ├── favicon.ico
@@ -161,8 +161,8 @@ module.exports = {
 ## Environment Variables
 
 ```
-NEXT_PUBLIC_API_URL=https://api.example.com    ← Available in browser
-DATABASE_URL=postgres://...                     ← Server only
+NEXT_PUBLIC_API_URL=https://api.example.com    <- Available in browser
+DATABASE_URL=postgres://...                     <- Server only
 ```
 
 ## Deployment

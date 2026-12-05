@@ -52,27 +52,27 @@ The following sections cover the **Electron** desktop framework within rule-plat
 ```
 project/
 ├── electron/
-│   ├── main.js              ← Main process entry (thin)
-│   ├── preload.js           ← Context bridge (minimal)
-│   ├── ipc/                 ← IPC handler modules
-│   │   ├── index.js         ← Barrel
-│   │   ├── _archive.js      ← Archive read/write handlers
-│   │   ├── _pdf.js          ← PDF generation handlers
-│   │   └── _config.js       ← Config handlers
-│   ├── helpers/             ← Main-process utilities
+│   ├── main.js              <- Main process entry (thin)
+│   ├── preload.js           <- Context bridge (minimal)
+│   ├── ipc/                 <- IPC handler modules
+│   │   ├── index.js         <- Barrel
+│   │   ├── _archive.js      <- Archive read/write handlers
+│   │   ├── _pdf.js          <- PDF generation handlers
+│   │   └── _config.js       <- Config handlers
+│   ├── helpers/             <- Main-process utilities
 │   │   ├── index.js
-│   │   ├── _paths.js        ← Directory/path resolution
-│   │   └── _venv.js         ← Python virtualenv bootstrap
+│   │   ├── _paths.js        <- Directory/path resolution
+│   │   └── _venv.js         <- Python virtualenv bootstrap
 │   └── __tests__/
 │       ├── _archive.test.js
 │       └── _pdf.test.js
 ├── src/
 │   ├── index.html
-│   └── components/...       ← rule-styleguide barrel structure
+│   └── components/...       <- rule-styleguide barrel structure
 ├── scripts/
-│   ├── generate_pdf.py      ← Optional Python PDF generator
+│   ├── generate_pdf.py      <- Optional Python PDF generator
 │   └── dev/
-│       └── dev-server.js    ← Browser-mode dev server
+│       └── dev-server.js    <- Browser-mode dev server
 └── package.json
 ```
 
@@ -263,13 +263,13 @@ ipcMain.handle("preview-pdf", (_, pdfPath) => {
 ```
 project/
 ├── scripts/
-│   └── generate_pdf.py    ← PDF generation script
-├── requirements.txt       ← Python dependencies
-├── .venv/                 ← Python virtualenv (auto-bootstrapped)
+│   └── generate_pdf.py    <- PDF generation script
+├── requirements.txt       <- Python dependencies
+├── .venv/                 <- Python virtualenv (auto-bootstrapped)
 └── quotes/
-    ├── archive.json       ← Quote archive
-    ├── data/              ← Quote JSON files
-    └── pdf/               ← Generated PDFs
+    ├── archive.json       <- Quote archive
+    ├── data/              <- Quote JSON files
+    └── pdf/               <- Generated PDFs
 ```
 
 ## Electron Forge vs electron-builder
@@ -430,7 +430,7 @@ This means: push a tag -> CI uploads artifacts to GitHub Release -> updater find
 ### The Dependency Chain
 
 ```
-Code Signing → Notarization → Working Silent Auto-Update
+Code Signing -> Notarization -> Working Silent Auto-Update
      ❌              ❌              ❌
   Skip signing and the entire downstream chain collapses.
 ```
@@ -474,7 +474,7 @@ Code Signing → Notarization → Working Silent Auto-Update
 ```bash
 # macOS signing certificate (base64-encoded .p12) and its password
 export CSC_LINK="$(base64 -i developer-id.p12)"
-export CSC_KEY_PASSWORD="••••••"
+export CSC_KEY_PASSWORD="<your-password>"
 
 # Notarization credentials (App Store Connect API or Apple ID app-specific password)
 export APPLE_ID="you@example.com"
@@ -511,7 +511,7 @@ export AZURE_CLIENT_SECRET="..."
 
 ```bash
 export CSC_LINK="$(base64 -i cert.pfx)"
-export CSC_KEY_PASSWORD="••••••"
+export CSC_KEY_PASSWORD="<your-password>"
 ```
 
 ### Signed vs Unsigned - Quick Reference
@@ -762,10 +762,10 @@ app.on("open-url", (event, url) => {
 │  Crash:      Sentry for main + renderer processes                         │
 │                                                                           │
 │  electron/                                                                │
-│   ├── main.js           ← app lifecycle + createWindow                    │
-│   ├── preload.js        ← contextBridge only                              │
-│   ├── ipc/              ← domain handler modules                          │
-│   └── helpers/          ← fs, path, venv utilities                        │
+│   ├── main.js           <- app lifecycle + createWindow                    │
+│   ├── preload.js        <- contextBridge only                              │
+│   ├── ipc/              <- domain handler modules                          │
+│   └── helpers/          <- fs, path, venv utilities                        │
 │                                                                           │
 │  IPC pattern:                                                             │
 │   preload: qt.fn = () => ipcRenderer.invoke('channel')                    │
@@ -774,7 +774,7 @@ app.on("open-url", (event, url) => {
 │  Security: contextIsolation=true, nodeIntegration=false                   │
 │  Styling:  data-part attributes, zero classes                             │
 │  Build:    electron-builder, asar, multi-platform                         │
-│  Signing chain: sign → notarize → silent auto-update (macOS)              │
+│  Signing chain: sign -> notarize -> silent auto-update (macOS)              │
 │  Distribution: Web, GitHub Releases, App Stores, Homebrew                 │
 └───────────────────────────────────────────────────────────────────────────┘
 ```

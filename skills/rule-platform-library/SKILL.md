@@ -43,21 +43,21 @@ This skill covers **reusable code packages** published to pnpm or bundled into o
 ```
 project/
 ├── src/
-│   ├── index.js           ← Public API barrel (re-export only)
-│   ├── _internal.js       ← Internal implementation (underscore prefix)
-│   ├── _helpers.js        ← Private utilities
+│   ├── index.js           <- Public API barrel (re-export only)
+│   ├── _internal.js       <- Internal implementation (underscore prefix)
+│   ├── _helpers.js        <- Private utilities
 │   └── __tests__/
 │       └── index.test.js
-├── dist/                  ← Build output (gitignored)
-│   ├── index.mjs          ← ESM build
-│   ├── index.d.mts        ← TypeScript declarations (generated)
-│   ├── index.cjs          ← CJS build
-│   └── index.d.cts        ← CJS declarations
+├── dist/                  <- Build output (gitignored)
+│   ├── index.mjs          <- ESM build
+│   ├── index.d.mts        <- TypeScript declarations (generated)
+│   ├── index.cjs          <- CJS build
+│   └── index.d.cts        <- CJS declarations
 ├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
 ├── package.json
-└── tsconfig.json          ← For JSDoc type checking + declaration generation
+└── tsconfig.json          <- For JSDoc type checking + declaration generation
 ```
 
 ## Package.json Structure
@@ -189,7 +189,7 @@ await Promise.all([
 ```
 Tool:     node:test (built-in) or Vitest
 Coverage: minimum 80% on public API
-Pattern:  describe → it (BDD-style)
+Pattern:  describe -> it (BDD-style)
 Focus:    public API contracts, edge cases, error paths
 ```
 

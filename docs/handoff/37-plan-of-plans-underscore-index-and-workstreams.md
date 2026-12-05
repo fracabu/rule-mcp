@@ -7,9 +7,9 @@
 
 ## Done
 
-1. **`docs/plans/plan-of-plans.md` rewritten as level-0 index.** Naming rule: only this file stays unprefixed under `docs/plans/`. Snapshot dated 2026-10-30 (host 35/37, launcher phases 1-3 done, installer-scope → ADR 189). Six workstreams WS-A…WS-F with dependency graph so execution can stay linear and conflict-free.
+1. **`docs/plans/plan-of-plans.md` rewritten as level-0 index.** Naming rule: only this file stays unprefixed under `docs/plans/`. Snapshot dated 2026-10-30 (host 35/37, launcher phases 1-3 done, installer-scope -> ADR 189). Six workstreams WS-A...WS-F with dependency graph so execution can stay linear and conflict-free.
 2. **100 subordinate plans renamed with leading `_`** (top-level + `skills/**`), including `_skills-plan.md`. `skills/README.md` and `skills/DEPENDENCIES.md` stay unprefixed indexes.
-3. **References retargeted** in ADRs, handoffs, reviews, `@see` comments, and `tests/plans/skills-plan.test.mjs` (`nodeId` strips `_` then `rule-mcp-` → `rule-`; `plan-of-plans.md` excluded from catalog node set).
+3. **References retargeted** in ADRs, handoffs, reviews, `@see` comments, and `tests/plans/skills-plan.test.mjs` (`nodeId` strips `_` then `rule-mcp-` -> `rule-`; `plan-of-plans.md` excluded from catalog node set).
 4. **Sub-plans annotated** with Notes pointing at owning workstream (WS-host, WS-B launcher, WS-C catalog, WS-D single tracks; superseded guardrails marked no-execution).
 5. **Commit**: `8316b219` `docs(plans): make plan-of-plans the sole unprefixed index` (122 files). `tests/plans/skills-plan.test.mjs`: 9/9 pass.
 
@@ -24,7 +24,7 @@
 
 - Do not reopen closed host phases or launcher phases 1-3; follow WS-A / WS-B checkboxes in index.
 - WS-C remains delegated entirely to `_skills-plan.md`.
-- Historical handoffs that cite deleted plans (`oss.md`, `security.md`, …) were left as history on purpose.
+- Historical handoffs that cite deleted plans (`oss.md`, `security.md`, ...) were left as history on purpose.
 - Persona-generated plans under `docs/plans/<role>.md` are outside this underscore convention (sync tooling).
 
 ### Resume Prompt

@@ -8,7 +8,7 @@ when the user writes their request in another language (the request stays as
 they wrote it; the generated artifact is English). `rule_tool_check` enforces
 this on every skill with two guardrails you cannot switch off:
 
-- `fp-american-english` - British → US spellings in prose, comments and
+- `fp-american-english` - British -> US spellings in prose, comments and
   string literals (the `-our` / `-ise` / `-re` / `-ogue` families).
 - `en-english-only-prose` - non-English prose in comments, identifiers and
   whole `.md` documents.
@@ -38,29 +38,29 @@ this on every skill with two guardrails you cannot switch off:
    a product name keeps its own spelling; flag it in a code span if the
    spell-check may trip on it.
 
-## Canonical UK→US pairs (exactly what `fp-american-english` checks)
+## Canonical UK->US pairs (exactly what `fp-american-english` checks)
 
-- colour → color
-- behaviour → behavior
-- neighbour → neighbor
-- internationalised → internationalized
-- normalise → normalize
-- organise → organize
-- analyse → analyze
-- centre → center
-- defence → defense
-- fulfil → fulfill
-- licence → license
-- labelled → labeled
-- travelled → traveled
-- cancelled → canceled
-- grey → gray
-- paediatric → pediatric
-- foetus → fetus
-- sceptic → skeptic
-- manoeuvre → maneuver
-- tyre → tire
-- jewellery → jewelry
+- colour -> color
+- behaviour -> behavior
+- neighbour -> neighbor
+- internationalised -> internationalized
+- normalise -> normalize
+- organise -> organize
+- analyse -> analyze
+- centre -> center
+- defence -> defense
+- fulfil -> fulfill
+- licence -> license
+- labelled -> labeled
+- travelled -> traveled
+- cancelled -> canceled
+- grey -> gray
+- paediatric -> pediatric
+- foetus -> fetus
+- sceptic -> skeptic
+- manoeuvre -> maneuver
+- tyre -> tire
+- jewellery -> jewelry
 
 The full stem families (`-our`, `-ise`, `-re`, `-ogue`) live in
 `packages/mcp/core/text/fingerprint/`, with the dictionary in

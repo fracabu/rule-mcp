@@ -478,7 +478,7 @@ db.orders.getShardDistribution();
   - Hashed _id (best distribution)
   - High-cardinality fields (user_id, email)
   - Compound keys with high-cardinality prefix
-  - Monotonically increasing keys → use HASHED
+  - Monotonically increasing keys -> use HASHED
 
 ❌ BAD shard keys:
   - Boolean / low-cardinality fields
@@ -686,7 +686,7 @@ mongodump --uri="mongodb://localhost:27017/myapp" \
   --collection=orders --out=/backup/mongo/orders_backup
 
 # Atlas backup (automated)
-# https://cloud.mongodb.com → Backup → Schedule
+# https://cloud.mongodb.com -> Backup -> Schedule
 ```
 
 ---

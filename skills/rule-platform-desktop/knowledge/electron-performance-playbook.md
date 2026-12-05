@@ -138,12 +138,12 @@ Native modules (`.node` files) are expensive. Each one:
 
 ```
 app.whenReady()
-  → create window (show: false)
-  → loadRenderer
-  → renderer paints first frame
-  → ready-to-show fires
-  → window.show()
-  → first meaningful paint
+  -> create window (show: false)
+  -> loadRenderer
+  -> renderer paints first frame
+  -> ready-to-show fires
+  -> window.show()
+  -> first meaningful paint
 ```
 
 ### Optimizations

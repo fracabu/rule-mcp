@@ -28,9 +28,9 @@ frameworks: [all]
 ## Quick Selection Guide
 
 ```
-Need desktop app (Electron)?            → rule-platform-desktop
-Need to publish an npm package?         → rule-platform-library
-Need PWA / offline web app?             → rule-platform-web
+Need desktop app (Electron)?            -> rule-platform-desktop
+Need to publish an npm package?         -> rule-platform-library
+Need PWA / offline web app?             -> rule-platform-web
 ```
 
 ## See also

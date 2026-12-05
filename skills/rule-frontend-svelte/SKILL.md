@@ -28,12 +28,12 @@ a store-and-signals architecture to **Svelte 5 runes API**.
 ```
 src/
 ├── index.html
-├── main.js                          ← mount(App, target)
+├── main.js                          <- mount(App, target)
 ├── components/
 │   ├── TodoList/
-│   │   ├── index.js                 ← Barrel
-│   │   ├── _TodoList.svelte         ← Svelte component (PascalCase + _ prefix)
-│   │   ├── _TodoList.css            ← External CSS
+│   │   ├── index.js                 <- Barrel
+│   │   ├── _TodoList.svelte         <- Svelte component (PascalCase + _ prefix)
+│   │   ├── _TodoList.css            <- External CSS
 │   │   └── __tests__/
 │   └── TodoItem/
 │       ├── index.js

@@ -57,10 +57,10 @@ _\*Required for BMad Method and Enterprise tracks. Quick Flow skips to implement
 Each phase contains one or more **workflows** - named, invocable skills executed in an AI IDE:
 
 ```
-bmad-prd                     → Create/update/validate a PRD
-bmad-create-architecture     → Create architecture document
-bmad-dev-story               → Implement a single story
-bmad-code-review             → Quality validation
+bmad-prd                     -> Create/update/validate a PRD
+bmad-create-architecture     -> Create architecture document
+bmad-dev-story               -> Implement a single story
+bmad-code-review             -> Quality validation
 ...
 ```
 
@@ -319,7 +319,7 @@ Each document becomes context for the next phase. The PRD tells the architect wh
 ### Context flow
 
 ```
-Analysis docs (opt) → PRD → Architecture → Epics & Stories → Code
+Analysis docs (opt) -> PRD -> Architecture -> Epics & Stories -> Code
 ```
 
 Without this structure, agents make inconsistent decisions across sessions.

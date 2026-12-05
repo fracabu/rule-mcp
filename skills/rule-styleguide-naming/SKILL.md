@@ -82,41 +82,41 @@ Additional suffixes may be added as needed (`.config.js`, `.data.js`, etc.) foll
 ```
 project/
 ├── src/
-│   ├── index.html                ← Entry point HTML (UNICO index.html)
-│   ├── index.js                  ← Entry point JS (barrel principale)
+│   ├── index.html                <- Entry point HTML (UNICO index.html)
+│   ├── index.js                  <- Entry point JS (barrel principale)
 │   │
-│   ├── components/               ← Componenti UI (cartelle PascalCase)
+│   ├── components/               <- Componenti UI (cartelle PascalCase)
 │   │   ├── TodoList/
-│   │   │   ├── index.js          ← Barrel (NO prefisso)
-│   │   │   ├── _TodoList.js      ← Component (CON prefisso _)
-│   │   │   ├── _TodoList.css     ← Styles
+│   │   │   ├── index.js          <- Barrel (NO prefisso)
+│   │   │   ├── _TodoList.js      <- Component (CON prefisso _)
+│   │   │   ├── _TodoList.css     <- Styles
 │   │   │   ├── _TodoList.consts.js
 │   │   │   ├── _TodoList.helpers.js
 │   │   │   └── __tests__/
 │   │   │       ├── _TodoList.test.js
 │   │   │       └── _TodoList.helpers.test.js
 │   │   │
-│   │   └── TodoItem/             ← Sibling di TodoList (stesso contenitore)
+│   │   └── TodoItem/             <- Sibling di TodoList (stesso contenitore)
 │   │       ├── index.js
 │   │       ├── _TodoItem.js
 │   │       ├── _TodoItem.css
 │   │       └── __tests__/
 │   │           └── _TodoItem.test.js
 │   │
-│   ├── core/                     ← Engine (cartella kebab-case)
-│   │   ├── index.js              ← Barrel
-│   │   ├── _signal.js            ← File con _
+│   ├── core/                     <- Engine (cartella kebab-case)
+│   │   ├── index.js              <- Barrel
+│   │   ├── _signal.js            <- File con _
 │   │   └── _store.js
 │   │
-│   ├── helpers/                  ← Utility (cartella kebab-case)
-│   │   ├── index.js              ← Barrel
-│   │   ├── _addTodo.js           ← File con _
+│   ├── helpers/                  <- Utility (cartella kebab-case)
+│   │   ├── index.js              <- Barrel
+│   │   ├── _addTodo.js           <- File con _
 │   │   ├── _formatDate.js
 │   │   └── __tests__/
 │   │       └── _addTodo.test.js
 │   │
-│   └── styles/                   ← CSS globali (cartella kebab-case)
-│       ├── index.css             ← Barrel (importa tutto)
+│   └── styles/                   <- CSS globali (cartella kebab-case)
+│       ├── index.css             <- Barrel (importa tutto)
 │       ├── _base.css
 │       └── _components.css
 │
@@ -212,15 +212,15 @@ import "@styles/index.css";
 ## 4. Quick Reference
 
 ```
-┌───────────────────────────────────────────────────┐
-│   PascalCase  →  class, functional component,     │
-│                  component file/folder            │
-│   camelCase   →  variable, function, property     │
-│   UPPER_SNAKE →  constant                         │
-│   kebab-case  →  custom element tag, generic file │
-│   _ prefix    →  non-index file inside a folder   │
-│   index.*     →  barrel export                    │
-└───────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│   PascalCase  ->  class, functional component,     │
+│                  component file/folder             │
+│   camelCase   ->  variable, function, property     │
+│   UPPER_SNAKE ->  constant                         │
+│   kebab-case  ->  custom element tag, generic file │
+│   _ prefix    ->  non-index file inside a folder   │
+│   index.*     ->  barrel export                    │
+└────────────────────────────────────────────────────┘
 ```
 
 ---

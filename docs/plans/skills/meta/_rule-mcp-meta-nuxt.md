@@ -55,9 +55,9 @@ Inherited from the platform interviews, 2026-10-21:
 ### One checked non-defect
 
 The routing examples use arrows in HTML comments
-(`<!-- pages/index.vue → / -->`). That looks like a fingerprint violation and
+(`<!-- pages/index.vue -> / -->`). That looks like a fingerprint violation and
 is not one: `TYPOGRAPHIC_RE` covers quotes and the ellipsis, not arrows, and
-the catalog uses `→` throughout its Quick Selection blocks. No edit needed,
+the catalog uses `->` throughout its Quick Selection blocks. No edit needed,
 recorded here so the next reader does not "fix" it.
 
 ## Target shape

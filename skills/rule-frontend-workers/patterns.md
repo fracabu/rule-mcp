@@ -12,13 +12,13 @@ Is the slow thing waiting or computing?
 │      Fix the request: fewer round trips, smaller payload, streaming, caching.
 └─ Computing
     ├─ Does it need the DOM?
-    │   ├─ Yes → chunk it + scheduler.yield(); consider virtualising the list
+    │   ├─ Yes -> chunk it + scheduler.yield(); consider virtualising the list
     │   │        so there is less DOM to touch in the first place.
-    │   └─ No  → worker
-    │       ├─ Runs on every keystroke / interaction  → pool + latest-wins abort
-    │       ├─ Runs once at startup                   → single worker, terminate after
-    │       ├─ Draws pixels                           → OffscreenCanvas in the worker
-    │       └─ Needs the same state in several tabs   → SharedWorker / BroadcastChannel
+    │   └─ No  -> worker
+    │       ├─ Runs on every keystroke / interaction  -> pool + latest-wins abort
+    │       ├─ Runs once at startup                   -> single worker, terminate after
+    │       ├─ Draws pixels                           -> OffscreenCanvas in the worker
+    │       └─ Needs the same state in several tabs   -> SharedWorker / BroadcastChannel
     └─ Is it a third-party script?
         └─ Remove it, move it server-side, or (last resort) Partytown.
 ```

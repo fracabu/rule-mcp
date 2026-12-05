@@ -31,15 +31,15 @@ src/
 │   └── settings.astro
 ├── components/
 │   ├── TodoList/
-│   │   ├── index.js                 ← Barrel
-│   │   ├── _TodoList.astro          ← Astro component (.astro)
-│   │   ├── _TodoList.css            ← External CSS
-│   │   └── _TodoList.client.js      ← Client-side JS (island)
+│   │   ├── index.js                 <- Barrel
+│   │   ├── _TodoList.astro          <- Astro component (.astro)
+│   │   ├── _TodoList.css            <- External CSS
+│   │   └── _TodoList.client.js      <- Client-side JS (island)
 │   └── TodoItem/
 │       ├── index.js
 │       ├── _TodoItem.astro
 │       ├── _TodoItem.css
-│       └── _TodoItem.client.js      ← Client island
+│       └── _TodoItem.client.js      <- Client island
 ├── layouts/
 │   ├── _BaseLayout.astro
 │   └── _BaseLayout.css
@@ -181,7 +181,7 @@ All rule-mcp projects include standard config files. See [`rule-styleguide`](../
 Use `rule_tool_styleguide mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
 `.gitignore`, `.eslintrc.json`, `tsconfig.json`, `jsconfig.json`.
 
-Iterate: `generate → rule_tool_check → fix → rule_tool_check → all pass`.
+Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 
 ---
 
@@ -237,7 +237,7 @@ This section extends rule-meta-astro with a structured performance review method
 import HeavyChart from "./HeavyChart.jsx";
 ---
 
-<!-- Scroll down to see it → load it then -->
+<!-- Scroll down to see it -> load it then -->
 <HeavyChart client:visible />
 ```
 

@@ -70,13 +70,13 @@ sources with governance pain is a fabric.
 ## Quick Selection Guide
 
 ```
-Need ACID + complex JOINs?            → rule-data-postgresql
-Need high read throughput?             → rule-data-mysql
-Need flexible schemas + rapid dev?     → rule-data-mongodb
-Need SQL fundamentals + theory?        → rule-data-sql
-Need an embedded single-file DB?       → rule-data-sqlite
-Need local analytics over files?       → rule-data-duckdb
-Need persistence inside the browser?   → rule-data-indexed-db
+Need ACID + complex JOINs?            -> rule-data-postgresql
+Need high read throughput?             -> rule-data-mysql
+Need flexible schemas + rapid dev?     -> rule-data-mongodb
+Need SQL fundamentals + theory?        -> rule-data-sql
+Need an embedded single-file DB?       -> rule-data-sqlite
+Need local analytics over files?       -> rule-data-duckdb
+Need persistence inside the browser?   -> rule-data-indexed-db
 ```
 
 ## See also

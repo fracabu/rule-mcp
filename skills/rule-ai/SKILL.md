@@ -27,14 +27,14 @@ names.
 
 ## Quick Selection Guide
 
-- "Add an AI feature" → start at **Where a model belongs**, below. The answer is
+- "Add an AI feature" -> start at **Where a model belongs**, below. The answer is
   rarely a chat box.
-- "The agent calls the wrong tool" → `rule-ai-agent-architecture`: the tool
+- "The agent calls the wrong tool" -> `rule-ai-agent-architecture`: the tool
   surface is the contract.
-- "The prompt works once and then drifts" → `rule-ai-prompting`, then
+- "The prompt works once and then drifts" -> `rule-ai-prompting`, then
   `rule-ai-evals` to hold the result.
-- "The context window is full" → `rule-ai-context-engineering`.
-- "Two answers to the same question" → `rule-ai-evals`: a judge you have not
+- "The context window is full" -> `rule-ai-context-engineering`.
+- "Two answers to the same question" -> `rule-ai-evals`: a judge you have not
   calibrated is a coin.
 
 ## Where a model belongs in a product

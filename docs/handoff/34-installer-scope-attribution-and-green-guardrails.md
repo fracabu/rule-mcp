@@ -47,7 +47,7 @@ Do not cite number for any of them before `rule-mcp handoff land`.
 - **Two merge commits** (`e9d29e8e`, `df6ba117`) remain in 363-commit feature range; linearize only with owner confirmation.
 - **`main` is 870 commits behind this line**; merge is review question, not cherry-pick.
 - `unicorn/no-asterisk-prefix-in-documentation-comments` still fires on files this session did not rewrite; every new comment here is written without asterisk prefixes.
-- MCP server in session that produced this handoff served older build than checkout, so `rule_tool_check`, `rule_tool_structural` and `rule_tool_handon` answered stale or refused. CLI path (`node bin/rule-mcp.js …`) was used instead; restart server before trusting those tools on this tree.
+- MCP server in session that produced this handoff served older build than checkout, so `rule_tool_check`, `rule_tool_structural` and `rule_tool_handon` answered stale or refused. CLI path (`node bin/rule-mcp.js ...`) was used instead; restart server before trusting those tools on this tree.
 
 ### Resume Prompt
 

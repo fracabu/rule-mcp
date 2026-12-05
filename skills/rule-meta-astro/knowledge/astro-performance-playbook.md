@@ -28,15 +28,15 @@ Three key levers:
 
 ```txt
 Is the component needed immediately on load?
-  yes → client:load
-  no → continue
+  yes -> client:load
+  no -> continue
 
 Is it above or below the fold?
-  above → client:idle or client:media
-  below → client:visible
+  above -> client:idle or client:media
+  below -> client:visible
 
 Does it need to SSR for SEO/content?
-  no → client:only
+  no -> client:only
 ```
 
 ## Pattern 2 - Small islands
@@ -120,7 +120,7 @@ import { ViewTransitions } from 'astro:transitions';
 
 <!-- Page B -->
 <h1 transition:name="title">My Blog</h1>
-<!-- Same name → smooth crossfade between pages -->
+<!-- Same name -> smooth crossfade between pages -->
 ```
 
 ## Pattern 5 - Image optimization
@@ -183,12 +183,12 @@ const user = await getUser(Astro.request.headers.get('cookie'));
 
 ```txt
 Does content change per request?
-  no → SSG (prerender)
-  yes → continue
+  no -> SSG (prerender)
+  yes -> continue
 
 Is SEO important?
-  yes → SSR with caching
-  no → CSR (client:only island)
+  yes -> SSR with caching
+  no -> CSR (client:only island)
 ```
 
 ## Pattern 7 - Framework island cost
@@ -205,7 +205,7 @@ Each framework island loads that framework's runtime. Multiple frameworks = mult
 | React + ReactDOM           | ~45 KB                  |
 
 ```astro
-<!-- ✅ Simple interactivity → no framework -->
+<!-- ✅ Simple interactivity -> no framework -->
 <script>
   document.querySelector('[data-part="menu-toggle"]')
     ?.addEventListener('click', () => { /* ... */ });

@@ -22,7 +22,7 @@ The prompt corpus (4 321 prompts across pi, claude and opencode) became five pie
 
 ## Defects found by using the tools
 
-- `rule_tool_next` could not read a step id inside emphasis (`**WS1-T1 …`), then dropped the numeric suffix (`WS1-T1.1`), and in that case ticked the child while reporting the parent. Both fixed with a lookahead that refuses a longer id.
+- `rule_tool_next` could not read a step id inside emphasis (`**WS1-T1 ...`), then dropped the numeric suffix (`WS1-T1.1`), and in that case ticked the child while reporting the parent. Both fixed with a lookahead that refuses a longer id.
 - The corpus audit found the first defect: my own resolver was the thing that failed on a second plan.
 - `LICENSE` carried a heading and a fence, so GitHub answered `NOASSERTION`. With the bare MIT text it answers `MIT`.
 - `server.json` advertised an npm package that returns 404 while three documents disagreed. One route now: git clone and the release tarball.

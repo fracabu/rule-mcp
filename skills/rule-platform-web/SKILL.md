@@ -52,20 +52,20 @@ Choose ONE framework skill below rule-platform-web:
 project/
 ├── src/
 │   ├── index.html
-│   ├── index.js           ← Entry point
-│   ├── app.css            ← Global styles
-│   ├── components/        ← Reusable UI components
-│   │   ├── index.js       ← Barrel
+│   ├── index.js           <- Entry point
+│   ├── app.css            <- Global styles
+│   ├── components/        <- Reusable UI components
+│   │   ├── index.js       <- Barrel
 │   │   ├── _Header/
 │   │   │   ├── index.js
 │   │   │   └── header.css
 │   │   └── ...
-│   ├── pages/             ← Route-level components (if SPA)
-│   ├── lib/               ← Pure business logic
-│   ├── store/             ← State management
-│   └── __tests__/         ← Unit tests
-├── public/                ← Static assets
-├── tests/                 ← Integration/E2E tests
+│   ├── pages/             <- Route-level components (if SPA)
+│   ├── lib/               <- Pure business logic
+│   ├── store/             <- State management
+│   └── __tests__/         <- Unit tests
+├── public/                <- Static assets
+├── tests/                 <- Integration/E2E tests
 └── package.json
 ```
 
@@ -86,10 +86,10 @@ project/
 ## Environment Configuration
 
 ```
-.env                ← All environments (shared defaults)
-.env.local          ← Local overrides (gitignored)
-.env.production     ← Production only
-.env.development    ← Development only
+.env                <- All environments (shared defaults)
+.env.local          <- Local overrides (gitignored)
+.env.production     <- Production only
+.env.development    <- Development only
 ```
 
 Prefix public variables with `VITE_` (Vite), `NEXT_PUBLIC_` (Next.js), or `PUBLIC_` (Astro).
@@ -134,7 +134,7 @@ Never commit secrets - use CI/CD secrets or server-only env.
 Tool:    Vite / Parcel / Astro
 Test:    Vitest + Playwright
 Lint:    ESLint + Prettier
-CI:      GitHub Actions - lint → test → build → deploy
+CI:      GitHub Actions - lint -> test -> build -> deploy
 Deploy:  Netlify / Vercel / Cloudflare Pages / GitHub Pages
 ```
 
@@ -220,21 +220,21 @@ that require their own class names or inline styling.
 ## Quick Reference
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│  Framework:  choose one rule-mcp-* skill                            │
-│  Design:     Vanilla CSS / approved CSS tokens                      │
-│  Styling:    data-part, zero classes, external CSS                  │
-│  Semantic:   <header> <nav> <main> <article> <footer>               │
-│  Barrel:     index.js re-export per folder                          │
-│  PWA:        service worker + manifest.json                         │
-│  Split:      route-based + vendor chunks                            │
-│  Testing:    Vitest (unit) + Playwright (E2E)                       │
-│  A11y:       WCAG 2.2 AA, axe-core in CI                            │
-│  i18n:       JSON locale files, ICU messages                        │
-│  Perf:       LCP < 2.5s, bundle < 150KB gzipped                     │
-│  Deploy:     Netlify / Vercel / CF Pages / GitHub Pages             │
-│  CI:         GitHub Actions → lint → test → build → deploy          │
-└─────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│  Framework:  choose one rule-mcp-* skill                                │
+│  Design:     Vanilla CSS / approved CSS tokens                          │
+│  Styling:    data-part, zero classes, external CSS                      │
+│  Semantic:   <header> <nav> <main> <article> <footer>                   │
+│  Barrel:     index.js re-export per folder                              │
+│  PWA:        service worker + manifest.json                             │
+│  Split:      route-based + vendor chunks                                │
+│  Testing:    Vitest (unit) + Playwright (E2E)                           │
+│  A11y:       WCAG 2.2 AA, axe-core in CI                                │
+│  i18n:       JSON locale files, ICU messages                            │
+│  Perf:       LCP < 2.5s, bundle < 150KB gzipped                         │
+│  Deploy:     Netlify / Vercel / CF Pages / GitHub Pages                 │
+│  CI:         GitHub Actions -> lint -> test -> build -> deploy          │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
