@@ -19,6 +19,7 @@ playwright-report/
 .gemini/
 .git/
 .idea/
+.obsidian/
 .roo/
 .pi/
 .windsurf/
