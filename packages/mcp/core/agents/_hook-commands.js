@@ -11,8 +11,13 @@ export const HOOK_MARKER = "rule-mcp-guard";
  * `C:Usersmerule-mcp.js`. On Windows a word with a backslash is written with
  * forward slashes, which node and Windows both accept, and always quoted. The
  * rewrite is gated on the platform, not on the word: a POSIX filename may hold
- * a backslash, and there every word keeps the old rule. Any other word is
+ * a backslash, so on Linux and macOS no word is rewritten. Every other word is
  * quoted only when it holds whitespace.
+ *
+ * Quoting only; escaping is out of scope. Inside the double quotes a `$` or a
+ * backtick still expands, and a word without whitespace is not quoted at all,
+ * so its quotes reach the shell bare. An empty word comes back empty, which
+ * leaves a double space in the line: no caller passes one.
  *
  * @param {string} part
  * @param {string} [platform] - defaults to `process.platform`
@@ -28,7 +33,8 @@ export function shellWord(part, platform = process.platform) {
 
 /**
  * The shell line every hook writer builds, so a quoting fix cannot land in one
- * writer and miss the other.
+ * writer and miss the other. Same limits as `shellWord`; no parts make an
+ * empty line.
  *
  * @param {string[]} parts - launcher command, its args, then the guard words
  * @param {string} [platform] - defaults to `process.platform`

@@ -49,7 +49,7 @@ export function installClaudeProjectExtras({ projectRoot, projectConfig = "share
   // The hook launcher, not the server's: the server's args end in `serve`.
   const current = parseJson(readText(settingsFile)) ?? {};
 
-  writeText({ file: settingsFile, content: toJson(withHooks(current, hookLauncher(entrypoint))), dryRun });
+  writeText({ file: settingsFile, content: toJson(withHooks(current, hookLauncher(entrypoint, { agentName: "claude", global: false }))), dryRun });
   written.push(settingsFile);
 
   return written;

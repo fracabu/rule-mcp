@@ -18,6 +18,7 @@ import { uninstallProjectHost } from "../_uninstall-project.js";
 import { uninstallClaudeProjectExtras } from "../_uninstall-project.js";
 import { INSTRUCTION_MARKER, RULES_MARKER } from "../_instruction.data.js";
 import { HOOK_MARKER } from "../../../core/agents/_hook-commands.js";
+import { hookLauncher } from "../_env-command.js";
 
 const root = mkdtempSync(join(tmpdir(), "rule-claude-project-"));
 
@@ -60,6 +61,13 @@ test("the project hooks run the guard, not the server's serve subcommand", () =>
   } finally {
     rmSync(project, { recursive: true, force: true });
   }
+});
+
+test("the project install still hands the claude options to the launcher, and they do not move the hook line", () => {
+  // `agentName` only feeds the pi.dev switches and nothing reads `global`, so
+  // forwarding them must leave the launcher exactly as the global install's.
+  assert.deepEqual(hookLauncher("/tmp/rule.js", { agentName: "claude", global: false }), hookLauncher("/tmp/rule.js"));
+  assert.deepEqual(hookLauncher("/tmp/rule.js", { agentName: "pi" }), hookLauncher("/tmp/rule.js"), "the pi switches are not hook words");
 });
 
 test("a local project config puts the hooks in settings.local.json", () => {

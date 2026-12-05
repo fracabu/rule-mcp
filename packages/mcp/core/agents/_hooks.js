@@ -44,10 +44,11 @@ export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPr
  * Our hook entries, keyed by event, ready to merge into a settings file.
  *
  * @param {{ command: string, args?: string[] }} launcher - How to invoke this CLI
+ * @param {string} [platform] - defaults to `process.platform`; tests pass it instead of patching the process
  * @returns {Record<string, Array<object>>} entries per hook event
  */
-export function hookEntries(launcher) {
-  const invoke = (subcommand) => shellLine([launcher.command, ...(launcher.args ?? []), "guard", subcommand]);
+export function hookEntries(launcher, platform = process.platform) {
+  const invoke = (subcommand) => shellLine([launcher.command, ...(launcher.args ?? []), "guard", subcommand], platform);
   const entry = (subcommand, statusMessage, extra = {}) => ({
     ...extra,
     hooks: [
