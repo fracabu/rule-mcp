@@ -32,6 +32,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
 - **release**: let the version script read a server.json without packages (`44db226`)
 - **release**: name the git clone and the tarball as the only install route (`3b95e07`)
