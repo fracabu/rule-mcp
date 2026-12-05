@@ -6,6 +6,14 @@ import { commandHelp, listAgentCommands } from "./_definitions.js";
 import { ARGUMENTS_PROSE, FORMAT_EXT, FORMATS, quoted } from "./_formats.js";
 
 /**
+ * What Pi puts between the argument hint and the description of a command.
+ *
+ * An em dash, kept as an escape: the rendered frontmatter keeps the shape Pi
+ * shows, and this source file stays ASCII (ai-no-emdash).
+ */
+const HINT_SEPARATOR = "\u2014";
+
+/**
  * The guard every rendered body opens with.
  *
  * A host without an input hook (Claude Code, Codex, Gemini, Cursor, Windsurf,
@@ -72,8 +80,10 @@ export function renderAgentCommand(command, format, options = {}) {
   if (spec.frontmatter === "yaml") {
     // Claude Code / Pi / Cursor / Roo / VS Code prompt files all read this shape.
     // A host without `argument-hint` (opencode) gets the hint folded into the
-    // description instead, in the same `<hint> — <description>` order Pi renders.
-    const described = spec.hint === "description" && argumentHint ? `${argumentHint} — ${description}` : description;
+    // description instead, in the same `<hint> <separator> <description>` order Pi
+    // renders. The separator is an em dash, escaped so the source stays ASCII
+    // (ai-no-emdash) while the rendered frontmatter keeps the shape Pi expects.
+    const described = spec.hint === "description" && argumentHint ? `${argumentHint} ${HINT_SEPARATOR} ${description}` : description;
     const frontmatter = ["---", `description: ${quoted(described)}`];
 
     if (spec.hint !== "description") {

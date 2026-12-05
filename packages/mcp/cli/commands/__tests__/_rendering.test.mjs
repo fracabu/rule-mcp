@@ -39,7 +39,7 @@ test("the opencode format folds the argument hint into the description", () => {
   assert.equal(FORMATS.opencode.hint, "description", "opencode carries the hint in the description");
   for (const command of listAgentCommands()) {
     const out = renderAgentCommand(command, "opencode");
-    assert.ok(out.startsWith(`---\ndescription: "${command.argumentHint} — `), `${command.name}: the hint leads the description, separated like Pi renders it`);
+    assert.ok(out.startsWith(`---\ndescription: "${command.argumentHint} \u2014 `), `${command.name}: the hint leads the description, separated like Pi renders it`);
     assert.ok(!out.includes("argument-hint"), `${command.name}: opencode has no argument-hint field to write`);
     assert.ok(out.includes("$ARGUMENTS"), `${command.name}: opencode substitutes $ARGUMENTS`);
   }
