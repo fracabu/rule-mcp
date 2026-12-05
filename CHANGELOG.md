@@ -48,6 +48,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **project**: replace typographic glyphs with ASCII in docs and skills (`374aa3b`)
 - **project**: replace em and en dashes with ASCII punctuation (`5355bb7`)
 - **adr**: fix the ADR 256 slug and its placeholder (`d818d91`)
 - **project**: document the tokensave sync hooks (`1890818`)
