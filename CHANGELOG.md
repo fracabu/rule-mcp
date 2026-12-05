@@ -33,7 +33,6 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- **output**: print ASCII separators instead of arrows and middle dots (`2ce9700`)
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
 - **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
