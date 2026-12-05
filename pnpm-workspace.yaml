@@ -4,12 +4,12 @@ packages:
 allowBuilds:
   "@modelcontextprotocol/inspector": false
 minimumReleaseAgeExclude:
-  - eslint-plugin-unicorn@75.0.0 || 76.0.0
-  - "@modelcontextprotocol/inspector@2.9.0"
-  - globals@17.13.0
+  # Only a version the tree resolves today belongs here: an entry that names a
+  # release the lockfile no longer carries is a standing exception nobody
+  # reviews, and it silently lets a future install take a too-fresh publish.
+  # Remove the line when the tree moves past it.
   - "@modelcontextprotocol/sdk@1.32.2"
   - "@isaacs/nonrecursive-glob-match@1.1.0"
-  - jsdom@31.0.0
   # The dependency sweep of 2026-12-05 takes four releases the three-day cooldown
   # would still hold back. Each line names the release and the day it published,
   # so the date is the checklist: delete the line once the cooldown would have
