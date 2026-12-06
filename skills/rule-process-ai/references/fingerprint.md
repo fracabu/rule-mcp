@@ -32,6 +32,19 @@ a keyboard equivalent that reads the same.
 | zero-width space, joiner, BOM        | invisible                       | delete                                        |
 | `U+202A`-`U+202E`, `U+2066`-`U+2069` | bidi overrides and isolates     | delete                                        |
 
+### Placeholders in an example
+
+A value that stands for a secret is written so a reader sees a placeholder and a
+scanner sees no secret. Two forms pass: the angle-bracket form `<your-password>`,
+or a run of dots as redaction. Four forms fail, measured against the scan that
+guards a commit (`generic-password`): `"------"`, `"000000"`, `"changeme"` and
+even `"your-password-here"`. A dash run and a digit run read as literals, and the
+hyphenated words still read as one.
+
+The failure is worth knowing because it is not obvious: the dots were never the
+problem, and a pass that removes them turns a placeholder into a credential.
+When a substitution rewrites a redaction, write `<your-...>`.
+
 The em dash earns its own rule because it is the single strongest tell. A model
 writes `The router - which caches results - is fast`; a person writes
 `The router, which caches results, is fast`.

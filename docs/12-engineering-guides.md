@@ -9,22 +9,26 @@ This chapter tells how to work on this repository. Read `CONTRIBUTING.md` for th
 3. Run the full suite with `pnpm run ci`.
 4. Run `pnpm lint`.
 5. Run `pnpm format:fix`.
-6. Commit with `type(scope): subject`. The `commit-msg` hook refuses a subject with no scope.
+6. Run `pnpm verify`. It runs every gate the CI runs that a laptop can run, so a red `main` is visible before the push, not after it. `pnpm verify:full` adds the coverage gate.
+7. Commit with `type(scope): subject`. The `commit-msg` hook refuses a subject with no scope.
+8. When one session needs several scoped commits, stage each group with `node scripts/ci/commit-scopes/index.mjs --message "type(scope): subject" --path <file> [...]`. It refuses an index that already holds another group. `git commit` would take that group too. It also checks after the commit that the commit held exactly the paths it named.
 
 ## Commands
 
-| Command                   | Purpose                                             |
-| ------------------------- | --------------------------------------------------- |
-| `pnpm run ci`             | All tests, the same suite as the CI gate            |
-| `pnpm test:coverage`      | All tests with the branch coverage floor            |
-| `pnpm lint`               | ESLint on `bin/`, `packages/`, and the script tests |
-| `pnpm format`             | Prettier check                                      |
-| `pnpm census`             | Writes the generated documents                      |
-| `pnpm census:check`       | Fails if a generated document is not current        |
-| `pnpm docs:dev`           | Serves the documentation site on your machine       |
-| `pnpm docs:build`         | Builds the site into `site-dist/`                   |
-| `pnpm test:e2e:docs-site` | Runs the Playwright tests of the site               |
-| `pnpm release`            | Publishes a version, see [Release](./08-release.md) |
+| Command                   | Purpose                                                      |
+| ------------------------- | ------------------------------------------------------------ |
+| `pnpm run ci`             | All tests, the same suite as the CI gate                     |
+| `pnpm test:coverage`      | All tests with the branch coverage floor                     |
+| `pnpm lint`               | ESLint on `bin/`, `packages/`, and the script tests          |
+| `pnpm format`             | Prettier check                                               |
+| `pnpm census`             | Writes the generated documents                               |
+| `pnpm census:check`       | Fails if a generated document is not current                 |
+| `pnpm docs:dev`           | Serves the documentation site on your machine                |
+| `pnpm docs:build`         | Builds the site into `site-dist/`                            |
+| `pnpm test:e2e:docs-site` | Runs the Playwright tests of the site                        |
+| `pnpm verify`             | Every CI gate that can run offline, without the coverage job |
+| `pnpm verify:full`        | The same, plus the coverage gate                             |
+| `pnpm release`            | Publishes a version, see [Release](./08-release.md)          |
 
 ## CI
 
@@ -54,7 +58,9 @@ There are two kinds of page, and each kind has one owner.
 - **Generated pages** are chapters 13 to 23. `pnpm census` writes the full file from the code. Edit the generator in `scripts/reports/census/`, not the page.
 - **Written pages** are `README.md`, `docs/README.md`, and chapters 1 to 12.
 
-The pre-commit hook runs the census and stages the result. CI runs `pnpm census:check`. The post-commit hook syncs the TokenSave index and keeps the changelog current, see [Release](./08-release.md).
+The pre-commit hook scans the staged patch for credentials, runs the census and stages the result, and formats what the commit stages. CI runs `pnpm census:check`. The post-commit hook syncs the TokenSave index and keeps the changelog current, see [Release](./08-release.md).
+
+A value in an example that stands for a secret is written `<your-password>` or as a run of dots. A dash run, a digit run or a hyphenated sentence reads as a literal to the scan and blocks the commit, see [`skills/rule-process-ai/references/fingerprint.md`](../skills/rule-process-ai/references/fingerprint.md).
 
 Follow these rules in each page:
 
