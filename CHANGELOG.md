@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ci**: add pnpm verify, the local mirror of the CI gates (`24f771e`)
 - **tokensave**: sync the code graph after every commit, merge and rewrite (`b15251f`)
 - **interview**: turn a schema of questions into one document, gaps included (`6550b34`)
 - **state**: answer /rule-state from the CLI, with no model turn on Pi (`4493b65`)
