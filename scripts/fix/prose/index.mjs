@@ -16,9 +16,15 @@
  * prose, which is a much bigger change - headings are the routing surface, so
  * that pass is opt-in and reviewed separately.
  *
+ * `--boxes` runs the alignment alone, with no fingerprint substitution. A glyph
+ * that changes display width (`->` is two columns where an arrow is one) leaves
+ * a drawn box ragged, and the repair must not also respell 225 words: the two
+ * passes are selected separately for that reason.
+ *
  * Usage:
  *   node scripts/clean-prose.mjs                       # report
  *   node scripts/clean-prose.mjs --apply               # fingerprint pass
+ *   node scripts/clean-prose.mjs --apply --boxes       # alignment only
  *   node scripts/clean-prose.mjs --apply --compression     # + compression
  *   node scripts/clean-prose.mjs --apply skills        # limit to a path prefix
  */
@@ -28,11 +34,12 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { compressText } from "../../../packages/mcp/core/text/_compression.js";
 import { alignAsciiBoxes, findRaggedBoxes } from "../../../packages/mcp/core/text/index.js";
 import { findFingerprints, stripFingerprint } from "../../../packages/mcp/core/text/index.js";
-import { SKIP, TRACKED } from "./_targets.data.mjs";
+import { isTextPath, SKIP, TRACKED } from "./_targets.data.mjs";
 
 const arguments_ = process.argv.slice(2);
 const apply = arguments_.includes("--apply");
 const withCompression = arguments_.includes("--compression");
+const boxesOnly = arguments_.includes("--boxes");
 const prefixes = arguments_.filter((a) => !a.startsWith("--"));
 // the script silently skips exactly the files most likely to need it: three
 // batches of new skills passed a clean scan while still untracked.
@@ -41,7 +48,9 @@ const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclud
 })
   .trim()
   .split("\n")
-  .filter((f) => f && !SKIP.some((re) => re.test(f)))
+  .filter((f) => f && SKIP.every((re) => !re.test(f)))
+  // A glob says nothing about content, and a rewritten `.png` is unrecoverable.
+  .filter(isTextPath)
   .filter((f) => prefixes.length === 0 || prefixes.some((p) => f.startsWith(p)))
   // git lists a deleted-but-still-tracked file; reading it would crash the pass.
   .filter((f) => existsSync(f));
@@ -58,6 +67,7 @@ const isProse = (file) => PROSE.has(file.slice(file.lastIndexOf(".")));
 const headings = (text) => text.split("\n").filter((l) => /^#{1,6}\s/.test(l));
 
 let changed = 0;
+let leaking = 0;
 let dashes = 0;
 let typographic = 0;
 let british = 0;
@@ -77,7 +87,8 @@ for (const file of files) {
   british += found.british.length;
   raggedLines += findRaggedBoxes(before).filter((entry) => entry.reason !== "box never closes").length;
 
-  let after = alignAsciiBoxes(stripFingerprint(before, { spellingOnly: !prose }));
+  const stripped = boxesOnly ? before : stripFingerprint(before, { spellingOnly: !prose });
+  let after = alignAsciiBoxes(stripped);
   if (withCompression && file.endsWith(".md")) {
     after = alignAsciiBoxes(compressText(after));
   }
@@ -93,6 +104,16 @@ for (const file of files) {
       headingChanges.push(`${file}\n    - ${heading}\n    + ${nowHeadings[index]}`);
     }
   }
+  // A fingerprint placeholder that survives is a line the protector could not
+  // put back: nested template literals and a URL longer than `\S+` expects have
+  // both produced one, and writing it corrupts the file in a way nothing else
+  // notices until the syntax checker does. Refuse the file, and say so.
+  if (/__FP_SPAN_\d+__/u.test(after)) {
+    leaking += 1;
+    console.error(`leaked a fingerprint placeholder, not written: ${file}`);
+    continue;
+  }
+
   if (apply) {
     writeFileSync(file, after);
   }
@@ -106,6 +127,11 @@ if (headingChanges.length > 0) {
     console.log(`  ${change}`);
   }
 }
+if (leaking > 0) {
+  console.error(`\n${leaking} file(s) would have been corrupted by the protector, and were left untouched.`);
+  process.exitCode = 1;
+}
+
 if (!apply && changed > 0) {
   console.log("\nRe-run with --apply to write.");
 }
