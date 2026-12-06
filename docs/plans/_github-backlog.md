@@ -68,15 +68,19 @@ WS1-T1 is blocked, and it is the kind of block a timer does not clear. The revie
 
 - [ ] WS4-T1 Make the envelope honest. `parseToolEnvelope` returns `null` for any envelope without a text item and `callTool` reports that as `ok: true`, so `applyEdit` can answer `source: "tokensave"` for a write that never happened. Treat an absent text item and an `isError` envelope as unavailable, and let the filesystem fallback do the write.
 - [ ] WS4-T2 Replace `findTokensave`'s `execFileSync("command", ..., { shell: "/bin/sh" })` with a platform-independent lookup, and resolve the `.cmd` shim the same way for every `callTool` call. The current probe reports "not installed" on a Windows box where `tokensave` is on `PATH`.
-- [ ] WS4-T3 Drop the TokenSave `config` path in `_deps.js` instead of optimising it. `readManifest` already reads the same `package.json` in one call, so four subprocess spawns buy nothing over one `readFileSync`.
+- [ ] WS4-T3 Drop the TokenSave `config` path in `_deps.js` instead of optimizing it. `readManifest` already reads the same `package.json` in one call, so four subprocess spawns buy nothing over one `readFileSync`.
 - [ ] WS4-T4 Move the blocking calls off the MCP handler paths only. `callToolSync` and the 120-second `syncIndex` block the event loop, and every tool call answers on that loop; the CLI paths that are synchronous today can stay synchronous.
 - [ ] WS4-T5 Replace `SUPPORTED_MAJOR = 7` with capability detection, and read the active branch from authoritative metadata instead of the newest `last_synced_at`.
 - [ ] WS4-T6 Add one end-to-end job against a pinned TokenSave release. Gate it on the cost decision: it is the only item here that needs a network install in CI.
 
+## WS6 The prose protector
+
+- [ ] WS6-T1 Fix `core/text/fingerprint/_rewrite-line.js:cleanLine`, which cannot protect a nested template literal: `` `web http://localhost:${ports.web}${ports.api ? `api ${ports.api}` : ""}` `` loses its tail, and the placeholder it emits survives into the output. `scripts/case-studies/index.mjs` is the file in this repository that reproduces it, and the prose pass now refuses to write a file whose result still carries a placeholder (ADR 257), so it is loud rather than silent. The fix is the protector, not another guard.
+
 ## WS5 Close the loop
 
 - [ ] WS5-T1 Record the two decisions this plan forces as ADRs: the `server.json` registry contract (WS0-T1) and the TokenSave envelope contract (WS4-T1).
-- [ ] WS5-T2 Add a local command that runs every CI job, so a red `main` is visible before the push rather than after it.
+- [x] WS5-T2 Add a local command that runs every CI job, so a red `main` is visible before the push rather than after it. DONE 2026-12-05: `pnpm verify` runs ten gates in about thirty-five seconds (version sync, census, prettier, eslint, quick suite, audit, next version, changelog check, box rectangles, zizmor) and `pnpm verify:full` adds the coverage gate. `scripts/__tests__/ci/verify.test.mjs` reads `.github/workflows/ci.yml` and fails when a job has neither a step nor a stated reason: `secrets` and `commit-lint` are the two named, both covered by their own git hook. It was opened because a stale CHANGELOG and a ragged box each cost a push in the same session; see ADR 257.
 - [ ] WS5-T3 Refresh the CHANGELOG and the version once `main` is green and the three PRs are in.
 
 ## Acceptance

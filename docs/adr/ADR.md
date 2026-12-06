@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                     | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md)                          | A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push          | 2026-12-06 | accepted   | prose, tooling, ci, security                                                        |
 | [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md)                                 | Every tree move syncs the tokensave graph, and a hook never costs a commit                                | 2026-12-05 | accepted   | tokensave, git-hooks, dependencies, ci                                              |
 | [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven by running its steps locally, and a tag stays the only runner-level proof      | 2026-12-05 | accepted   | ci, release, dependencies, verification                                             |
 | [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | A cooldown exclusion names a release the tree resolves, and its publish date is the expiry                | 2026-12-05 | accepted   | dependencies, security, ci, policy                                                  |
@@ -272,6 +273,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md)                          | Five rules, each with a gate. (1) House prose is ASCII: skills/rule-process-ai/references/fingerprint.md stays the table of banned characters, and it keeps the glyphs on purpose. (2) A rewriter reads text only:...           | Positive: three of the failures this pass produced are now gates rather than memories, and the two that were invisible (the stale SKIP paths, the whole-index commit) have a test each. verify catches a stale CHANGELOG and... |
 | [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md)                                 | Three hooks move with the tree: post-commit, post-merge and post-rewrite.                                                                                                                                                       | Positive: the index describes the commit that just landed, so every graph answer is about code that exists, and the fix costs one incremental command per tree move.                                                            |
 | [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md)                          | The release path is proven in two layers, and neither publishes anything: the build and verify steps are executed locally on the real tree (audit gate, pnpm build, sha256sum, cdxgen SBOM, checksum verification,...           | Positive: the risky parts of the path (extraction layout, checksum, a from-scratch install of the packed workspace, the action contract) are covered before a tag exists, and no release is published to prove a workflow.      |
 | [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md)                          | An entry in minimumReleaseAgeExclude is legitimate only while the lockfile resolves exactly that version, and each such line carries the publish date and the age in a trailing comment.                                        | Positive: the file describes the present, so a reviewer can tell a deliberate exception from sediment, and the audit gate reads a tree whose exceptions are all live. pnpm install reports the lockfile passing supply-chain... |
@@ -888,6 +890,23 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
 
+### ci
+
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
+- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
+- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
+- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
+- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
+
 ### commands
 
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
@@ -921,22 +940,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-
-### ci
-
-- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
-- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
-- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
-- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
-- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
-- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
-- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
 ### decision-models
 
@@ -982,6 +985,21 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
+### security
+
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### testing
 
@@ -1039,20 +1057,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [146](146-every-plan-carries-a-status-line-a-dependency-graph-and-checkbox-steps.md) Every plan carries a status line, a dependency graph and checkbox steps
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
-
-### security
-
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### personas
 
@@ -1465,6 +1469,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [070](070-compress-agent-command-files-at-write-time.md) Compress agent command files at write time
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
+
+### tooling
+
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
+- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 
 ### typescript
 
