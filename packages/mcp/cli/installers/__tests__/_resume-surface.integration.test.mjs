@@ -1,7 +1,7 @@
 /**
  * The resume extension, driven through a fake host.
  *
- * Three promises, each one behavioural rather than textual:
+ * Three promises, each one behavioral rather than textual:
  *
  * 1. it injects once per resumed session, not once per turn;
  * 2. it never starts a turn of its own - it returns a message from an event the

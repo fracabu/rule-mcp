@@ -91,9 +91,9 @@ test("the brand, the menu and the preferences stay reachable and aligned", async
     }
 
     if (device.width >= WIDE) {
-      // One row: the brand, the menu and the trigger share a centre line.
-      const centre = (box) => box.top + box.height / 2;
-      const spread = Math.max(centre(layout.brand), centre(layout.navLink), centre(layout.prefs)) - Math.min(centre(layout.brand), centre(layout.navLink), centre(layout.prefs));
+      // One row: the brand, the menu and the trigger share a center line.
+      const center = (box) => box.top + box.height / 2;
+      const spread = Math.max(center(layout.brand), center(layout.navLink), center(layout.prefs)) - Math.min(center(layout.brand), center(layout.navLink), center(layout.prefs));
 
       if (spread > 2) {
         failures.push(`${device.name}: the header parts are ${Math.round(spread)}px off one line`);

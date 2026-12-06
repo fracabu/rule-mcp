@@ -15,7 +15,7 @@ test("the Pi extension answers /rule-state from the CLI, in the same handler", (
   // second registration, and the screen would silently go through the model.
   const source = piHelpExtension();
 
-  assert.match(source, /\/\^\\\/rule-state/u, "it recognises the command alone");
+  assert.match(source, /\/\^\\\/rule-state/u, "it recognizes the command alone");
   assert.match(source, /execFileSync\("rule-mcp", \["state", "--dir"/u, "the screen comes from the CLI");
   assert.equal((source.match(/pi\.on\("input"/gu) ?? []).length, 1, "one input handler, not two");
 });

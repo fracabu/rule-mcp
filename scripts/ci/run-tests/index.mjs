@@ -53,10 +53,12 @@ if (absent.length > 0) {
 function run(command, args) {
   const result = spawnSync(command, args, { stdio: "inherit" });
 
-  if (result.status !== 0) {
-    console.error(`\n${name}: ${command} ${args.join(" ")} failed (exit ${result.status})`);
-    process.exit(result.status ?? 1);
+  if (!(result.status !== 0)) {
+    return;
   }
+
+  console.error(`\n${name}: ${command} ${args.join(" ")} failed (exit ${result.status})`);
+  process.exit(result.status ?? 1);
 }
 
 const [index, total] = shard ?? [1, 1];

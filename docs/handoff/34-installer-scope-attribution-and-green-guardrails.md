@@ -13,7 +13,7 @@
 4. **Attribution is table, one row per agent** - 23 rows, 2 documented (Claude Code from its settings reference, Gemini as `none`), 21 `unverified` with no values and no writer. `applyAttribution` keeps user's value, `hide` writes only documented marker, `keep` removes only that, unparseable file is refused. `setup --attribution <keep|hide>`, `--attribution-agent`, one wizard question.
 5. **Project membership is command** - `rule-mcp project add|remove` reuse last recorded project's agents and config kind; successful self-update re-applies recorded installs and projects. Two paths that could not run are fixed: `runPlan` was handed object, and count included empty-store placeholder.
 6. **style fixer settles** - three defects: multi-line block whose body was one line was split and given second `;`; `function`/`class` counted as `const`, inserting blank line inside functions; and chain ran once, so pass fed next round text it would change again. It now iterates to stability and skips string and comment ranges.
-7. **Guardrails green** - five cycles and forty-nine dead symbols were mostly artefacts: JSDoc type reference is read as import, and symbol reached through table, run-time import or test has no edge. Both checks now decide from source; cycles that were real were split into leaf modules.
+7. **Guardrails green** - five cycles and forty-nine dead symbols were mostly artifacts: JSDoc type reference is read as import, and symbol reached through table, run-time import or test has no edge. Both checks now decide from source; cycles that were real were split into leaf modules.
 
 ## Commits this handoff window
 

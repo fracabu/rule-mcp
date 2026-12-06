@@ -25,7 +25,7 @@ env:
 
 # A newer push supersedes the older run: the older one has nothing to report that
 # the newer tip does not. `pages.yml` waits for the conclusion of this workflow,
-# so a cancelled run publishes nothing and the run that replaces it publishes.
+# so a canceled run publishes nothing and the run that replaces it publishes.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

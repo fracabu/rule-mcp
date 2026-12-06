@@ -7,7 +7,7 @@
 
 ## Context
 
-project guardrails reported five circular imports and forty-nine dead symbols on tree where both numbers were mostly artefacts. JSDoc type reference (`{import("./x.js").T}`) is module name in comment, and graph counts it as import: file that only documented its argument was reported as depending on it, and two of those closed cycle nobody had. Dead symbols had same shape from other side: graph has no edge for function reached through table (feature readers), run-time import (every command handler), or test that is its only reader, so it called live code dead. guardrail that reports work nobody can do teaches everyone to ignore its output.
+project guardrails reported five circular imports and forty-nine dead symbols on tree where both numbers were mostly artifacts. JSDoc type reference (`{import("./x.js").T}`) is module name in comment, and graph counts it as import: file that only documented its argument was reported as depending on it, and two of those closed cycle nobody had. Dead symbols had same shape from other side: graph has no edge for function reached through table (feature readers), run-time import (every command handler), or test that is its only reader, so it called live code dead. guardrail that reports work nobody can do teaches everyone to ignore its output.
 
 ## Decision
 

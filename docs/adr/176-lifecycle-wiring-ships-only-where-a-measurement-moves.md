@@ -7,11 +7,11 @@
 
 ## Context
 
-handoff recorded "MCP-performance lifecycle hooks inventory only; not implemented" as open gap, and host plan listed five wiring items to close it: warm on SessionStart, prefetch on UserPromptSubmit, invalidate on PostToolUse, overlay by additionalContext, and statusMessage on every hook. last two were already shipped (ADR 121, ADR 170). other three touch tool cache, whose behaviour decides whether they can pay: decision-cache replay is behind RULE_MCP_DECISION_CACHE_REPLAY and ADR 157 keeps it off, and cacheGet evicts entry whose dependencies moved on read that found it.
+handoff recorded "MCP-performance lifecycle hooks inventory only; not implemented" as open gap, and host plan listed five wiring items to close it: warm on SessionStart, prefetch on UserPromptSubmit, invalidate on PostToolUse, overlay by additionalContext, and statusMessage on every hook. last two were already shipped (ADR 121, ADR 170). other three touch tool cache, whose behavior decides whether they can pay: decision-cache replay is behind RULE_MCP_DECISION_CACHE_REPLAY and ADR 157 keeps it off, and cacheGet evicts entry whose dependencies moved on read that found it.
 
 ## Decision
 
-Measure first, with scripts/bench/hook-lifecycle.mjs, and drop what does not move. Measured medians: session-start 891 ms and 1164 injected characters (~291 tokens), prompt-submit 1056 ms and 185 characters (~46 tokens), structure/write/bash 588-647 ms with 2-character silent allow. Prefetch rejected: replay is off, so warmed decision has no reader, and it would add work to hook that runs on every prompt. Warm rejected: hook process exits, so warming memory serves nobody. Invalidate rejected: cacheGet already evicts on read that finds dependency stale, which bench asserts rather than assumes. No environment switch was added, because nothing changed behaviour.
+Measure first, with scripts/bench/hook-lifecycle.mjs, and drop what does not move. Measured medians: session-start 891 ms and 1164 injected characters (~291 tokens), prompt-submit 1056 ms and 185 characters (~46 tokens), structure/write/bash 588-647 ms with 2-character silent allow. Prefetch rejected: replay is off, so warmed decision has no reader, and it would add work to hook that runs on every prompt. Warm rejected: hook process exits, so warming memory serves nobody. Invalidate rejected: cacheGet already evicts on read that finds dependency stale, which bench asserts rather than assumes. No environment switch was added, because nothing changed behavior.
 
 ## Consequences
 

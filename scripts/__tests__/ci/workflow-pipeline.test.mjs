@@ -63,7 +63,7 @@ test("the workflow_run trigger carries its zizmor suppression and the reason", (
   assert.ok((ignore?.[1] ?? "").length > 40, "the suppression states why the trigger is safe here");
 });
 
-test("a superseded ci run is cancelled", () => {
+test("a superseded ci run is canceled", () => {
   assert.match(ci, /^concurrency:$/mu, "ci declares a concurrency group");
   assert.match(ci, /cancel-in-progress: true/u, "a newer push cancels the older run");
 });

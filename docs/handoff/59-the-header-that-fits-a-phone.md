@@ -24,7 +24,7 @@ The `pensive-gauss-ae1b68` worktree still carries the unfinished `withHome` fix.
 
 ### The brand is the way home
 
-`c258202d` drops the `Home` entry from the primary menu. The mark and the wordmark already link to the index, so the entry was a second door. The brand now shares the menu's face, weight and minimum height, and from 896px the brand, the menu and the preferences trigger sit on one line, with their centres within 2px.
+`c258202d` drops the `Home` entry from the primary menu. The mark and the wordmark already link to the index, so the entry was a second door. The brand now shares the menu's face, weight and minimum height, and from 896px the brand, the menu and the preferences trigger sit on one line, with their centers within 2px.
 
 The same commit makes the header mobile first. The breakpoints are in `rem`, so they follow the text size and not only the screen: one column under 384px, two rows from 384px, one row from 896px. Touch targets are 44px below 896px. Three layout defects came out of the new device tests and are fixed: a 40px trigger, an 8rem icon plate that could not shrink, and card grids whose `minmax(16rem, 1fr)` forced a column wider than a phone at 200% text.
 

@@ -71,7 +71,7 @@ Do not push.
 ## After the last window
 
 - **Guardrails are green** (`7de49e0b`). `project-circular` and `project-dead-code` reported
-  artefacts, not defects: JSDoc type reference is module name in comment that graph reads
+  artifacts, not defects: JSDoc type reference is module name in comment that graph reads
   as import, and function reached through table, run-time import or test has no edge.
   Both checks now filter from source (`_circular.js`, `_dead-code.js`, `_source-comments.js`)
   and both take project root through `evaluate`. cycles that were real are gone: the

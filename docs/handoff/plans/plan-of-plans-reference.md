@@ -12,7 +12,7 @@
 - F1 - apply the contract, stage by stage: 92 plans carry a ## Dependency graph section and 93 carry Depends on: / Feeds:, asserted by scripts/**tests**/plans/skills-plan.test.mjs. Status wording stays F8.
 - F6 - align the contended-file lists (fixed in plan-of-plans.md; the level-1 file must point at it).
 - F7 - correct 98 to 99.
-- F8 - normalise the status line as each stage starts. Measured 2026-11-05: 93 of 94 plan files carry one of the five values; the exception is skills/README.md, an index rather than a plan, and the plan tests exclude indexes by path.
+- F8 - normalize the status line as each stage starts. Measured 2026-11-05: 93 of 94 plan files carry one of the five values; the exception is skills/README.md, an index rather than a plan, and the plan tests exclude indexes by path.
 - F9 - exempt the three non-skill plans from the checkbox assertion by path. Measured 2026-11-05: the named file no longer exists, and the only files without a checkbox are the two indexes the tests already exempt.
 - Add an explicit node list per stage, so the counts can be summed instead of asserted (Stage audit). Measured 2026-11-05: every stage 0a to 10 carries a node table, and skills-plan.test.mjs asserts each node appears exactly once.
 

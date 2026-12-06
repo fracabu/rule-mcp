@@ -474,7 +474,7 @@ Code Signing -> Notarization -> Working Silent Auto-Update
 ```bash
 # macOS signing certificate (base64-encoded .p12) and its password
 export CSC_LINK="$(base64 -i developer-id.p12)"
-export CSC_KEY_PASSWORD="<your-password>"
+export CSC_KEY_PASSWORD="••••••"
 
 # Notarization credentials (App Store Connect API or Apple ID app-specific password)
 export APPLE_ID="you@example.com"
@@ -511,7 +511,7 @@ export AZURE_CLIENT_SECRET="..."
 
 ```bash
 export CSC_LINK="$(base64 -i cert.pfx)"
-export CSC_KEY_PASSWORD="<your-password>"
+export CSC_KEY_PASSWORD="••••••"
 ```
 
 ### Signed vs Unsigned - Quick Reference

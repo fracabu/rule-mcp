@@ -25,4 +25,4 @@ The assumption this leans on, and the observation that would make it wrong.
 
 1. Read level from host record instead of manifest: rejected, because record says what host can reach, not what this machine installed
 1. Migrate file to v2 on read: rejected, because read that writes surprises dry run
-1. Keep v1 and re-detect on uninstall: rejected, and it is behaviour that left leftovers roundtrip test found
+1. Keep v1 and re-detect on uninstall: rejected, and it is behavior that left leftovers roundtrip test found

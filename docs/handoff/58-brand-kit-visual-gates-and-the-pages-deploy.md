@@ -28,13 +28,13 @@ Two defects surfaced while wiring it. The link rewriter turned `assets/primary-i
 
 ### The badge digits sit in the middle
 
-`3a06d09a` fixes the numbered badges. They inherited the body `line-height` of 1.65, so a 26.9px line box sat inside a 24px circle and `place-items: center` centred the line, not the digit. One line and one em, plus a small `text-indent` and `padding-block-start` for the ink, put the numeral on the centre. Measured from the rendered pixels: the offset went from 0.8px/0.5px to 0.25px/0.
+`3a06d09a` fixes the numbered badges. They inherited the body `line-height` of 1.65, so a 26.9px line box sat inside a 24px circle and `place-items: center` centered the line, not the digit. One line and one em, plus a small `text-indent` and `padding-block-start` for the ink, put the numeral on the center. Measured from the rendered pixels: the offset went from 0.8px/0.5px to 0.25px/0.
 
 The same commit keeps the preferences panel in the flow below 56rem, so it pushes the page instead of covering its title.
 
 ### The preferences menu joined the design
 
-`52af1e38` gives the trigger the nav's pill, with the accent fill of the current page once open and a chevron that turns. The panel takes a doubled radius, a soft shadow, uppercase micro-legends, accent-coloured controls and full-row targets.
+`52af1e38` gives the trigger the nav's pill, with the accent fill of the current page once open and a chevron that turns. The panel takes a doubled radius, a soft shadow, uppercase micro-legends, accent-colored controls and full-row targets.
 
 ### The deploy is gated
 

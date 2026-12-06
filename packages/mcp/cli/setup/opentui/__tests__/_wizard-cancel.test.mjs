@@ -1,4 +1,4 @@
-/** Cancelling the install writes nothing at all. */
+/** Canceling the install writes nothing at all. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

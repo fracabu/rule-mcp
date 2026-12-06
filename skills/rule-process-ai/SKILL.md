@@ -116,7 +116,7 @@ already holds the value, and whether it is derivable.
 
 Every artifact this server writes is English, in American spelling, in plain
 ASCII. To americanize a comment, a name or a document is to apply exactly that: no em dash, no curly quotes, no ellipsis glyph, no British spelling
-(colour, behaviour, organise, centre, licence). The request may arrive in any
+(color, behavior, organize, center, license). The request may arrive in any
 language; the file that lands is English. A translated user-facing string is data
 and belongs in a message table, never in a comment or an identifier.
 

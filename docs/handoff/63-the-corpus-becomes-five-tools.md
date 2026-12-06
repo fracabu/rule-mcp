@@ -44,7 +44,7 @@ _register.js    0% funcs
 
 - **Coverage floor**: tests only, no code. The five files above take the run back over 92%.
 - **`/rule-state` mislabels CI**: `lastCi` reads the newest run of any workflow, so it prints `skipped (Pages)` when the `ci` run is what matters. One fix, one test.
-- **`oss` plan, 38 steps open**: WS1-T2 closed (one install route), WS1-T1 closed (MIT recognised). Next are WS1-T3 (branch protection) and WS1-T4 (Scorecard approvals), both needing owner action on GitHub.
+- **`oss` plan, 38 steps open**: WS1-T2 closed (one install route), WS1-T1 closed (MIT recognized). Next are WS1-T3 (branch protection) and WS1-T4 (Scorecard approvals), both needing owner action on GitHub.
 - **`package-manager-distribution`, 6 workstreams**: WS1-T1 is the ADR that names which channels are in scope.
 - **Plan index**: 71 plans ready, 12 blocked, 84 with open steps. Most are the skill catalog roadmap.
 

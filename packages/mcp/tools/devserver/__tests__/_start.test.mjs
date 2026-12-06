@@ -61,7 +61,7 @@ test("the child learns the first free port, and the record names it", async () =
 
   assert.equal(result.status, "started", result.message);
   assert.equal(result.port, 3002);
-  assert.equal(calls[0].options.env.PORT, "3002", "the convention every dev server honours");
+  assert.equal(calls[0].options.env.PORT, "3002", "the convention every dev server honors");
   assert.equal(calls[0].options.detached, true, "the child outlives the tool call");
 
   const record = JSON.parse(readFileSync(join(stateDir, "devservers", "987654.json"), "utf8"));

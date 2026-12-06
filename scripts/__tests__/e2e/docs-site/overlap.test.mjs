@@ -107,7 +107,7 @@ test("the open preferences panel covers nothing where the header has no room", a
 
   await context.close();
 });
-test("the numbered badges centre a digit that fits the circle", async ({ browser }) => {
+test("the numbered badges center a digit that fits the circle", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1100, height: 900 } });
   const page = await context.newPage();
   const failures = [];
@@ -131,7 +131,7 @@ test("the numbered badges centre a digit that fits the circle", async ({ browser
     }, selector);
 
     // The body line box is taller than the circle, so an inherited line height
-    // pushed the digit off centre. One line, one em: the em box is the digit.
+    // pushed the digit off center. One line, one em: the em box is the digit.
     if (Math.abs(rows.lineHeight - rows.fontSize) > 0.5) {
       failures.push(`${out}: line box ${rows.lineHeight}px for a ${rows.fontSize}px digit`);
     }

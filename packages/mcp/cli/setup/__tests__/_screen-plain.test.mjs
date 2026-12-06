@@ -91,7 +91,7 @@ test("a check step becomes a multiselect and keeps the initial answer", async ()
   assert.equal(await back.screen.ask({ title: "Which dimensions?", items, mode: "check" }), BACK);
 });
 
-test("a cancelled prompt is the wizard's cancel", async () => {
+test("a canceled prompt is the wizard's cancel", async () => {
   const { screen } = build([CANCEL_SYMBOL]);
 
   assert.equal(await screen.ask({ title: "Which profile?", items, mode: "radio" }), CANCEL);

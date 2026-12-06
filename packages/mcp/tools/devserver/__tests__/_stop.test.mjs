@@ -62,7 +62,7 @@ test("a pid that does not listen on that port is refused before any signal", () 
 
   assert.equal(result.status, "refused");
   assert.match(result.message, /does not listen on 3001/u);
-  assert.deepEqual(signals, [], "nothing was signalled");
+  assert.deepEqual(signals, [], "nothing was signaled");
 });
 
 test("a command line that disagrees is refused", () => {

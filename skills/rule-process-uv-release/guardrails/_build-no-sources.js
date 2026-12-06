@@ -16,7 +16,7 @@ export const releaseBuildNoSources = {
   id: "release-build-no-sources",
   label: "The release build passes --no-sources",
   description:
-    "`uv build` honours `tool.uv.sources`, so a wheel built in a repository where a dependency points at a path or a git checkout bakes that substitution into the metadata. Consumers installing the sdist with pip or build get a package that cannot resolve, and nobody sees it until the release is out. `--no-sources` is the documented publish recommendation because it builds the package the way every other tool will.",
+    "`uv build` honors `tool.uv.sources`, so a wheel built in a repository where a dependency points at a path or a git checkout bakes that substitution into the metadata. Consumers installing the sdist with pip or build get a package that cannot resolve, and nobody sees it until the release is out. `--no-sources` is the documented publish recommendation because it builds the package the way every other tool will.",
   check: (code, context) => {
     if (!WORKFLOW_FILE.test(context?.fileName ?? "")) {
       return { pass: true, note: "Not a workflow file, skipping" };

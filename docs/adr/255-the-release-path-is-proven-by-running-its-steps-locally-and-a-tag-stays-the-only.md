@@ -15,7 +15,7 @@ The release path is proven in two layers, and neither publishes anything: the bu
 
 ## Consequences
 
-Positive: the risky parts of the path (extraction layout, checksum, a from-scratch install of the packed workspace, the action contract) are covered before a tag exists, and no release is published to prove a workflow. Negative: the two action binaries themselves are never executed until a real release, and any behaviour they add beyond their documented contract is invisible until that day.
+Positive: the risky parts of the path (extraction layout, checksum, a from-scratch install of the packed workspace, the action contract) are covered before a tag exists, and no release is published to prove a workflow. Negative: the two action binaries themselves are never executed until a real release, and any behavior they add beyond their documented contract is invisible until that day.
 
 ## What would end this
 
