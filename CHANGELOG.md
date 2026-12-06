@@ -50,6 +50,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **project**: document verify, commit-scopes and the placeholder rule (`2682168`)
 - **project**: replace typographic glyphs with ASCII in docs and skills (`374aa3b`)
 - **project**: replace em and en dashes with ASCII punctuation (`5355bb7`)
 - **adr**: fix the ADR 256 slug and its placeholder (`d818d91`)
